@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测</title><description>在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>Claude 写下 100% 的 Claude Code：Anthropic 核心工程师复盘编程终局与 Agent 拓扑</title><description>Lex Fridman 对话 Anthropic Claude Code 创始人 Boris Cherny 与平台工程负责人 Katelyn Lesse，拆解了 AI 自动编程从 90% 迈向 100% 的真实临界点。对话深度揭示了从终端多标签转向 Projects 抽象层的交互演进、Bitter Lesson 下的 Harness 极简哲学、Multi-Agent 上下文窗口拓扑以及古腾堡印刷术级的软件平权图景。
+
+核心洞见：
+• Claude Code 已有约一年 100% 的代码由 Claude 编写，Boris Cherny 已半年不读代码，转而依赖自动化 Bug 检测、安全与隐私系统保障可靠性
+• 交互范式正从人主动发指令转向响应主动的持久化 Agent，Claude Code Projects 与 Auto Mode 解决了人脑多标签切换的注意力碎片化问题
+• Multi-Agent 的核心增益并非玄学涌现，而是并行化降低延迟以及通过独立 Context Window 实现专业分工，而动态工作流正取代硬编码子 Agent
+• Bitter Lesson 正在吞噬脚手架：Opus 5 删掉了 80% 的系统提示词，RAG 被纯文本与 grep 取代，Boris 甚至预言 Claude Code 终将被更极简的 Harness 替代
+• Anthropic 已取消传统编码面试，转而考察候选人结合底层工程直觉与 AGI-pilled 工作流去驾驭模型、提出正确问题的能力
+• 软件开发正迎来古腾堡印刷术时刻，非工程师编写的个性化软件数量将迅速超越专业工程师，开启新的效率与创新浪潮
+
+参考对话：/app/data/lex507_transcript.txt</description><itunes:summary>Lex Fridman 对话 Anthropic Claude Code 创始人 Boris Cherny 与平台工程负责人 Katelyn Lesse，拆解了 AI 自动编程从 90% 迈向 100% 的真实临界点。对话深度揭示了从终端多标签转向 Projects 抽象层的交互演进、Bitter Lesson 下的 Harness 极简哲学、Multi-Agent 上下文窗口拓扑以及古腾堡印刷术级的软件平权图景。
+
+核心洞见：
+• Claude Code 已有约一年 100% 的代码由 Claude 编写，Boris Cherny 已半年不读代码，转而依赖自动化 Bug 检测、安全与隐私系统保障可靠性
+• 交互范式正从人主动发指令转向响应主动的持久化 Agent，Claude Code Projects 与 Auto Mode 解决了人脑多标签切换的注意力碎片化问题
+• Multi-Agent 的核心增益并非玄学涌现，而是并行化降低延迟以及通过独立 Context Window 实现专业分工，而动态工作流正取代硬编码子 Agent
+• Bitter Lesson 正在吞噬脚手架：Opus 5 删掉了 80% 的系统提示词，RAG 被纯文本与 grep 取代，Boris 甚至预言 Claude Code 终将被更极简的 Harness 替代
+• Anthropic 已取消传统编码面试，转而考察候选人结合底层工程直觉与 AGI-pilled 工作流去驾驭模型、提出正确问题的能力
+• 软件开发正迎来古腾堡印刷术时刻，非工程师编写的个性化软件数量将迅速超越专业工程师，开启新的效率与创新浪潮
+
+参考对话：/app/data/lex507_transcript.txt</itunes:summary><guid isPermaLink="false">20261230_212126_Claude_写下_100_的_Claude_Code_Anthropi</guid><pubDate>Wed, 30 Dec 2026 13:21:26 +0000</pubDate><itunes:duration>11:38</itunes:duration><enclosure url="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261230_212126_4c47c21cc6.mp3" length="16749339" type="audio/mpeg" /></item><item><title>Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测</title><description>在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。
 
 核心洞见：
 • 发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。
