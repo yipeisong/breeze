@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>微风香水巨星 · Bruce Wayne</title>
+<meta name="description" content="把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。" />
+<meta property="og:title" content="微风香水巨星" />
+<meta property="og:description" content="把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。" />
+<meta property="og:image" content="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" />
+<link rel="alternate" type="application/rss+xml" title="微风香水巨星" href="https://yipeisong.github.io/breeze/rss.xml" />
+<style>
+  :root {
+    --bg: #080b14; --bg2: #0f1424; --card: rgba(17, 24, 39, 0.78);
+    --border: rgba(148, 163, 184, 0.14); --text: #f1f5f9; --muted: #94a3b8;
+    --cyan: #38bdf8; --pink: #e879f9; --teal: #2dd4bf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.68;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
+      radial-gradient(circle at 85% 15%, rgba(232, 121, 249, 0.12), transparent 42%),
+      linear-gradient(180deg, #080b14 0%, #0d1221 100%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 18px 80px; }
+  .hero {
+    display: flex; gap: 26px; align-items: center;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 26px; backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  }
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; text-align: center; padding: 22px 18px; }
+    .hero-actions { justify-content: center; }
+  }
+  .cover {
+    width: 176px; height: 176px; border-radius: 20px; object-fit: cover; flex-shrink: 0;
+    box-shadow: 0 14px 36px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .author { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal); font-weight: 600; }
+  h1 {
+    margin: 6px 0 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.5px;
+    background: linear-gradient(95deg, #f8fafc 20%, #bae6fd 70%, #f5d0fe 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .desc { margin: 0 0 18px; color: #cbd5e1; font-size: 15px; }
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    cursor: pointer; border: none; border-radius: 12px; padding: 10px 16px;
+    font-size: 14px; font-weight: 600; color: #04131c;
+    background: linear-gradient(135deg, var(--teal), var(--cyan));
+    box-shadow: 0 6px 18px rgba(45,212,191,.25); transition: transform .15s, opacity .15s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); opacity: .95; }
+  .btn-ghost {
+    cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: 9px 14px;
+    font-size: 13px; color: #cbd5e1; background: rgba(15,23,42,.6); text-decoration: none;
+  }
+  .rss-tip {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px; display: none;
+    background: rgba(15, 23, 42, .85); border: 1px solid rgba(56,189,248,.25);
+    font-size: 12px; color: #cbd5e1; text-align: left;
+  }
+  .rss-code {
+    display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+    background: #050811; color: #5eead4; font-family: ui-monospace, monospace;
+    word-break: break-all; font-size: 12px;
+  }
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 30px 4px 14px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .5px;
+  }
+  .ep-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; margin-bottom: 16px; backdrop-filter: blur(10px);
+  }
+  .ep-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .ep-num {
+    font-size: 11px; font-weight: 700; color: #042f2e; background: linear-gradient(90deg, var(--teal), var(--cyan));
+    padding: 2px 9px; border-radius: 999px; letter-spacing: .5px;
+  }
+  .ep-meta { font-size: 12px; color: var(--muted); }
+  .ep-title { margin: 0 0 8px; font-size: 18px; line-height: 1.4; color: #f8fafc; }
+  .ep-summary { margin: 0 0 12px; font-size: 14px; color: #cbd5e1; }
+  .takeaways { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
+  .takeaways li { margin-bottom: 5px; }
+  .player-wrap { background: rgba(8, 12, 24, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+  audio { width: 100%; height: 42px; display: block; }
+  .player-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .speed-group { display: flex; gap: 6px; }
+  .sp-btn {
+    cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--muted);
+    border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 600;
+  }
+  .sp-btn.active { border-color: rgba(45,212,191,.55); color: var(--teal); background: rgba(45,212,191,.1); }
+  .link-btn { font-size: 12.5px; color: var(--cyan); text-decoration: none; }
+  .link-btn:hover { text-decoration: underline; }
+  details.notes { margin-top: 12px; }
+  details.notes summary { cursor: pointer; font-size: 13px; color: var(--teal); user-select: none; }
+  pre.md {
+    white-space: pre-wrap; font-family: inherit; font-size: 13.5px; line-height: 1.75;
+    background: rgba(8, 12, 24, 0.85); padding: 16px; border-radius: 12px; color: #cbd5e1;
+    max-height: 440px; overflow-y: auto; border: 1px solid var(--border); margin-top: 10px;
+  }
+  footer { text-align: center; margin-top: 36px; font-size: 12px; color: #64748b; }
+  .empty { text-align: center; padding: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img class="cover" src="./cover.jpg?v=1798613342" alt="微风香水巨星" />
+      <div style="flex:1;">
+        <div class="author">Bruce Wayne</div>
+        <h1>微风香水巨星</h1>
+        <p class="desc">把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="copyRss()">📡 复制播客 RSS 订阅</button>
+          <button class="btn-ghost" onclick="toggleRssTip()">如何用播客 App 追更？</button>
+        </div>
+        <div class="rss-tip" id="rssTip">
+          <div>在 <b>Apple 播客</b>（资料库 → 右上角 … → 通过 URL 关注节目）、<b>Pocket Casts</b>（发现 → 粘贴到搜索框）或 <b>AntennaPod</b>（通过 RSS 地址添加）中粘贴下方链接，即可自动接收每天更新：</div>
+          <code class="rss-code" id="rssCode">https://yipeisong.github.io/breeze/rss.xml</code>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <span>全部单集（共 1 期）</span>
+      <span>每日精选前沿对话</span>
+    </div>
+
+    <main>
+      
+      <article class="ep-card">
+        <div class="ep-top">
+          <span class="ep-num">EP.01</span>
+          <span class="ep-meta">2026-12-30 12:13 · 7分20秒 · 10.07 MB</span>
+        </div>
+        <h3 class="ep-title">Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测</h3>
+        <p class="ep-summary">在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。</p>
+        <ul class="takeaways"><li>发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。</li><li>3D能力矩阵：Logan指出好模型需要能力、性格与诚实行为的交汇，缺乏底层智能的协作只会变成“最会胡说八道的家伙”。</li><li>个人Agent的主动性悖论：真正的护城河不是把个人生活变成第二份工作，而是懂得何时保持克制，替你过滤杂事。</li><li>Agent Swarms从盲从走向建设性分歧：未来模型不能只会说“你说得对”，而需像市场经济一样通过谈判、博弈与共享日志完成长周期协作。</li><li>科学发现与精准医疗临界点：Camo Labs案例中罕见病精准医疗准确率半年内从个位数飙升至80%，Logan乐观预测AI最早在2027年攻克第一种癌症。</li><li>生成式媒体走向“乐器化”：以Lyria 4和Nano Banana为代表的工具不再主打一键抽卡，而是定位为赋能创作者协作的乐器。</li></ul>
+        <div class="player-wrap">
+          <audio id="aud-0" controls preload="metadata" src="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261230_121355_8bf6ab7f75.mp3"></audio>
+          <div class="player-actions">
+            <div class="speed-group">
+              <button class="sp-btn active" onclick="setSpeed('aud-0', 1.0, this)">1.0x</button>
+              <button class="sp-btn" onclick="setSpeed('aud-0', 1.2, this)">1.2x</button>
+              <button class="sp-btn" onclick="setSpeed('aud-0', 1.5, this)">1.5x</button>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <a class="link-btn" href="https://www.youtube.com/watch?v=6XL5RtYNyTc" target="_blank" rel="noopener">↗ 原访谈链接</a>
+              <a class="link-btn" href="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261230_121355_8bf6ab7f75.mp3" download>⬇ 下载 MP3</a>
+            </div>
+          </div>
+        </div>
+        <details class="notes"><summary>阅读完整文字版洞见笔记</summary><pre class="md"># Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测
+
+&gt; 在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。
+
+- 模式：`briefing` | 模型：`gemini-helium`
+
+## 核心洞见速览
+
+- 发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。
+- 3D能力矩阵：Logan指出好模型需要能力、性格与诚实行为的交汇，缺乏底层智能的协作只会变成“最会胡说八道的家伙”。
+- 个人Agent的主动性悖论：真正的护城河不是把个人生活变成第二份工作，而是懂得何时保持克制，替你过滤杂事。
+- Agent Swarms从盲从走向建设性分歧：未来模型不能只会说“你说得对”，而需像市场经济一样通过谈判、博弈与共享日志完成长周期协作。
+- 科学发现与精准医疗临界点：Camo Labs案例中罕见病精准医疗准确率半年内从个位数飙升至80%，Logan乐观预测AI最早在2027年攻克第一种癌症。
+- 生成式媒体走向“乐器化”：以Lyria 4和Nano Banana为代表的工具不再主打一键抽卡，而是定位为赋能创作者协作的乐器。
+
+---
+
+### 核心结论
+
+**[01]** _(沉稳清晰)_ 这期复盘的是a16z最新的一场深度访谈。主持人请来了Google Gemini团队的两位核心人物，负责模型侧Pre-training、Post-training与RL的Melvin，以及负责Google AI Studio、Gemini API和Antigravity的产品生态负责人Logan。
+
+**[02]** _(强调重点)_ 整场对话信息量极高，核心就释放了两个重磅信号：一是Google已经彻底扭转了大公司发布慢的惯性，进入28天内连续发布两个前沿模型的快速迭代周期；二是他们正在把赌注押在Agent集群的博弈协作，以及2027年AI在科学发现与医疗领域的实质性突破上。
+
+### 洞见一：研发飞轮与3D能力矩阵
+
+**[03]** _(客观分析)_ 先看大家最关心的发布节奏。Melvin坦言，过去模型发布要隔200多天，现在之所以能缩到28天双发，是因为Pre-training、Post-training和RL团队已经紧密融合成一个共同开发的闭环。面对外界批评，他们不再等半年，而是直接把用户的主观感受转化为内部可量化的爬坡目标。
+
+**[04]** _(自然聊天)_ 支撑这个速度的，是一个极其庞大的内测飞轮。不只是Google内部的10万名工程师，几乎百分之百的员工，包括律师、销售和市场，每天都在用内部版AI提供反馈。他们甚至有一个由顶尖Agentic编程专家组成的内部聊天室，专门用来压测前沿模型。
+
+**[05]** _(强调重点)_ 顺着这个点往下看，Logan抛出了一句非常犀利的原话。他说好模型是底层能力、性格和诚实行为在3D矩阵里的精准交汇。如果光有性格却没有底层智能，模型只会变成最会胡说八道的家伙。而代号Neon的新模型，重点就在消除很多模型只在软件工程孤岛表现好的割裂感，同时扭转推理模型普及后写作质量下滑的通病。
+
+### 洞见二：个人Agent的主动性悖论
+
+**[06]** _(客观分析)_ 聊到Agent产品，Logan提出了一个非常反常识的批判。他认为现在很多Agent其实是在把你的个人生活变成第二份兼职工作，疯狂追求生产力最大化，不停提醒你去回那些本来可以忽略的邮件。
+
+**[07]** _(沉稳清晰)_ 真正理想的Agent护城河，在于懂得何时保持主动、何时保持克制，替你挡掉杂事，留出陪伴家人的时间。而在交互形态上，Melvin最看好连续的文本流，就像发短信一样门槛极低。只要在用户原本习惯的界面里出现，比如扫描账单帮你揪出快自动续费的遗忘订阅，就能极快建立信任。
+
+**[08]** _(强调重点)_ 主持人也给出一组很关键的数据：目前全美只有6%的家庭为AI订阅付费，虽然周活已超10亿，但产品化还远未完成。不过在信任跨越上已经有了苗头，有产品在3周内就让30%到35%的用户愿意交出信用卡凭证。未来通用Agent和垂直Agent会并存，毕竟拆分上下文才能避免财务和社交等不同场景的性格污染。
+
+### 洞见三：Agent Swarms与建设性分歧
+
+**[09]** _(客观分析)_ 再往底层看，Melvin把扩展模型结果的三大路径总结为：智能度、思考时间，以及Agent集群，也就是Swarms。未来的Swarms不是传统的主从架构，而是点对点的平等节点，通过共享工作日志认领任务并加锁避免重复。用户界面里甚至会出现一个成本、质量与延迟的三角旋钮，只要你不在乎钱和时间，系统就能调度10万个节点协同干活。
+
+**[10]** _(强调重点)_ 但Logan一针见血地指出了技术瓶颈：为什么模型还没把Swarms完全内化？因为现在的训练依赖几小时内能出结果的可验证基准测试，而像集群开发整款游戏这种长周期任务，极难自动验证，导致训练闭环太慢。
+
+**[11]** _(自然聊天)_ 这里面最精彩的一段碰撞，是关于建设性分歧。主持人提出，应该把Swarms当成市场经济系统，让不同目标的Agent相互博弈。Melvin深表赞同，他直言现在的模型太爱说“你说得完全对”，未来必须教会Agent去谈判、建立共识，甚至在必要时提出反对。就像墨西哥二手车电商Kavak创始人做的实验一样，让不同策略的Agent在长周期销售中相互竞争甚至淘汰。
+
+### 洞见四：售卖智能与2027医疗突破
+
+**[12]** _(沉稳清晰)_ 谈到Alphabet的长期商业模式，Logan用了一句话概括：售卖智能。依托全栈AI战略，从底层的TPU算力、Token业务，一路延伸到按结果付费。而他们最寄予厚望的战场，是科学发现与医疗健康。
+
+**[13]** _(强调重点)_ Melvin分享了初创公司Camo Labs的案例，早期模型不仅能识别出百万分之一的罕见基因突变，还能协助医生设计一人一药的定制化方案，把原本跨医院奔波的流程彻底闭环。更惊人的是，相关基准测试的准确率在6个月前还只是个位数，如今已经飙升到了80%。
+
+**[14]** _(自然聊天)_ 基于这种斜率，当被问到AI何时能治愈第一种癌症时，Logan脱口而出：2027年，我非常乐观。他还预测2027年的Google I/O上就能看到AI助力的重大科学发现，到了2028年，连资源匮乏地区的本科生都能借助AI成为公民科学家，做出同等量级的突破。
+
+### 洞见五：生成式媒体的乐器化
+
+**[15]** _(客观分析)_ 最后他们还聊到了本周发布的音乐模型Lyria 4和图像模型Nano Banana。Logan反复强调，Google刻意把它们定位为用于协作的工具，而不是单纯一键抽卡的生成模型。主持人把这个理念总结得非常到位：你们是在把模型做成乐器，而不是替代人类的音乐家。
+
+**[16]** _(自然聊天)_ 现在创作者可以一边哼唱人声让模型延展，一边让Agent调度Nano Banana修改封面排版；大量游戏开发者也在用CLI调用整套工具链组装游戏资产。在消费级场景里，创作本身正在变成一种新的消遣方式。
+
+### 总结启发
+
+**[17]** _(沉稳清晰)_ 整场访谈收尾时，两位嘉宾的愿景特别能代表Google当下的野心：Melvin希望AI能在医疗这种高信任门槛领域实现突破，认为这比编程标准更高；Logan则希望Google能长期稳在技术前沿，摆脱追赶者心态，以领先者的姿态释放创造力。
+
+**[18]** _(强调重点)_ 听完这场对话，最值得带走的判断是：大厂的反击已经从单纯比拼模型跑分，转向了全栈研发闭环、Agent信任边界重构以及高价值行业落地。AI的下半场，比拼的不是谁更会生成，而是谁能真正嵌入工作流与科学发现的深水区。
+</pre></details>
+      </article>
+    </main>
+
+    <footer>微风香水巨星 · Hosted by Bruce Wayne</footer>
+  </div>
+
+<script>
+const RSS_URL = "https://yipeisong.github.io/breeze/rss.xml";
+function copyRss() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(RSS_URL).then(() => alert('已复制 RSS 订阅链接！粘贴到 Apple 播客 / Pocket Casts / AntennaPod 即可订阅追更。'));
+  } else {
+    document.getElementById('rssTip').style.display = 'block';
+  }
+}
+function toggleRssTip() {
+  const el = document.getElementById('rssTip');
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+function setSpeed(id, rate, btn) {
+  const a = document.getElementById(id);
+  if (a) a.playbackRate = rate;
+  btn.parentElement.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
