@@ -1,254 +1,1525 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-vibe="bay">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>微风香水巨星 · Bruce Wayne</title>
 <meta name="description" content="把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。" />
+<meta name="theme-color" content="#090811" />
 <meta property="og:title" content="微风香水巨星" />
 <meta property="og:description" content="把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。" />
 <meta property="og:image" content="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" />
+<link rel="icon" type="image/jpeg" href="./cover.jpg?v=1798613342" />
 <link rel="alternate" type="application/rss+xml" title="微风香水巨星" href="https://yipeisong.github.io/breeze/rss.xml" />
 <style>
   :root {
-    --bg: #080b14; --bg2: #0f1424; --card: rgba(17, 24, 39, 0.78);
-    --border: rgba(148, 163, 184, 0.14); --text: #f1f5f9; --muted: #94a3b8;
-    --cyan: #38bdf8; --pink: #e879f9; --teal: #2dd4bf;
+    --bg: #08070f;
+    --bg-deep: #0d0b18;
+    --surface: rgba(18, 15, 31, 0.72);
+    --surface-strong: rgba(23, 19, 40, 0.88);
+    --surface-soft: rgba(255, 255, 255, 0.035);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hi: rgba(255, 255, 255, 0.18);
+    --text: #f8f7ff;
+    --text-2: #cfcbe2;
+    --muted: #8f89a8;
+    --accent-a: #5eead4;   /* Tokyo Bay neon mint-cyan */
+    --accent-b: #c084fc;   /* Twilight orchid */
+    --accent-c: #f472b6;   /* Neon city magenta-rose */
+    --accent-warm: #fbbf24;/* Highway amber LED */
+    --orb-1: rgba(168, 85, 247, 0.24);
+    --orb-2: rgba(45, 212, 191, 0.18);
+    --orb-3: rgba(244, 114, 182, 0.16);
+    --glow: rgba(192, 132, 252, 0.34);
+    --serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
   }
-  * { box-sizing: border-box; }
+
+  html[data-vibe="sunset"] {
+    --bg: #0f080d;
+    --bg-deep: #1a0d15;
+    --surface: rgba(30, 15, 24, 0.74);
+    --surface-strong: rgba(38, 19, 30, 0.90);
+    --accent-a: #fbbf24;
+    --accent-b: #fb7185;
+    --accent-c: #f472b6;
+    --accent-warm: #fde68a;
+    --orb-1: rgba(251, 113, 133, 0.24);
+    --orb-2: rgba(245, 158, 11, 0.17);
+    --orb-3: rgba(192, 132, 252, 0.16);
+    --glow: rgba(251, 113, 133, 0.34);
+  }
+
+  html[data-vibe="ice"] {
+    --bg: #050912;
+    --bg-deep: #091121;
+    --surface: rgba(12, 21, 38, 0.74);
+    --surface-strong: rgba(15, 27, 48, 0.90);
+    --accent-a: #38bdf8;
+    --accent-b: #2dd4bf;
+    --accent-c: #818cf8;
+    --accent-warm: #7dd3fc;
+    --orb-1: rgba(56, 189, 248, 0.22);
+    --orb-2: rgba(45, 212, 191, 0.18);
+    --orb-3: rgba(129, 140, 248, 0.16);
+    --glow: rgba(56, 189, 248, 0.32);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background: var(--bg); }
   body {
-    margin: 0; color: var(--text); line-height: 1.68;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    margin: 0; color: var(--text); font-family: var(--sans); line-height: 1.65;
+    background: var(--bg); min-height: 100vh; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Atmospheric City Pop Night Backdrop ---------- */
+  .backdrop {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden;
     background:
-      radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 42%),
-      radial-gradient(circle at 85% 15%, rgba(232, 121, 249, 0.12), transparent 42%),
-      linear-gradient(180deg, #080b14 0%, #0d1221 100%);
-    min-height: 100vh;
+      radial-gradient(ellipse 85% 60% at 50% -10%, rgba(109, 76, 159, 0.22), transparent 62%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 55%, var(--bg) 100%);
   }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 32px 18px 80px; }
-  .hero {
-    display: flex; gap: 26px; align-items: center;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 24px; padding: 26px; backdrop-filter: blur(14px);
-    box-shadow: 0 20px 50px rgba(0,0,0,.45);
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .82;
+    transition: transform 1.2s ease, opacity 1s ease;
+    animation: drift 18s ease-in-out infinite alternate;
   }
-  @media (max-width: 640px) {
-    .hero { flex-direction: column; text-align: center; padding: 22px 18px; }
-    .hero-actions { justify-content: center; }
+  .orb-1 { width: 520px; height: 520px; top: -160px; left: -120px; background: var(--orb-1); }
+  .orb-2 { width: 460px; height: 460px; top: -80px; right: -110px; background: var(--orb-2); animation-delay: -6s; }
+  .orb-3 { width: 540px; height: 420px; bottom: -180px; left: 25%; background: var(--orb-3); animation-delay: -11s; }
+  body.is-playing .orb { opacity: 1; animation-duration: 11s; }
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(38px, 26px, 0) scale(1.09); }
   }
-  .cover {
-    width: 176px; height: 176px; border-radius: 20px; object-fit: cover; flex-shrink: 0;
-    box-shadow: 0 14px 36px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+
+  /* Subtle starry sky + perspective grid horizon + analog film grain */
+  .horizon-grid {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 14% 12%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1px 1px at 28% 8%, rgba(255,255,255,.42), transparent),
+      radial-gradient(1.5px 1.5px at 46% 15%, rgba(94,234,212,.55), transparent),
+      radial-gradient(1px 1px at 67% 9%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.5px 1.5px at 82% 18%, rgba(244,114,182,.55), transparent),
+      radial-gradient(1px 1px at 91% 6%, rgba(255,255,255,.4), transparent),
+      radial-gradient(1px 1px at 7% 26%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1px 1px at 56% 24%, rgba(255,255,255,.3), transparent);
+    opacity: .85;
   }
-  .author { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--teal); font-weight: 600; }
-  h1 {
-    margin: 6px 0 10px; font-size: 30px; font-weight: 800; letter-spacing: -0.5px;
-    background: linear-gradient(95deg, #f8fafc 20%, #bae6fd 70%, #f5d0fe 100%);
+  .grain {
+    position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Layout Shell ---------- */
+  .shell {
+    max-width: 1020px; margin: 0 auto;
+    padding: 20px 20px 130px;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .brand-chip {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border);
+    backdrop-filter: blur(12px); font-family: var(--mono); font-size: 11.5px;
+    letter-spacing: 1.4px; color: var(--text-2);
+  }
+  .on-air-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #64748b; transition: all .35s ease;
+  }
+  body.is-playing .on-air-dot {
+    background: var(--accent-c);
+    box-shadow: 0 0 0 0 rgba(244,114,182,.75), 0 0 14px var(--accent-c);
+    animation: pulse-dot 1.6s infinite;
+  }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(244,114,182,.75), 0 0 12px var(--accent-c); }
+    70% { box-shadow: 0 0 0 9px rgba(244,114,182,0), 0 0 16px var(--accent-c); }
+    100% { box-shadow: 0 0 0 0 rgba(244,114,182,0), 0 0 12px var(--accent-c); }
+  }
+
+  .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .vibe-switch {
+    display: inline-flex; gap: 3px; padding: 4px; border-radius: 999px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+  }
+  .vibe-btn {
+    cursor: pointer; border: none; background: transparent; color: var(--muted);
+    font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+    transition: all .2s ease; font-family: var(--sans);
+  }
+  .vibe-btn:hover { color: var(--text); }
+  .vibe-btn.active {
+    color: #090811;
+    background: linear-gradient(125deg, var(--accent-a), var(--accent-b));
+    box-shadow: 0 2px 12px var(--glow);
+  }
+  .rss-pill {
+    cursor: pointer; border: 1px solid rgba(94,234,212,.32);
+    background: rgba(94,234,212,.09); color: var(--accent-a);
+    border-radius: 999px; padding: 7px 14px; font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all .2s ease; font-family: var(--sans);
+  }
+  .rss-pill:hover {
+    background: rgba(94,234,212,.18); transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(94,234,212,.18);
+  }
+
+  /* ---------- Hi-Fi Turntable Hero Stage ---------- */
+  .deck-stage {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 340px 1fr; gap: 34px; align-items: center;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,.015) 38%, rgba(255,255,255,.03) 100%),
+      var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 32px; padding: 34px;
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .deck-stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 20% 20%, rgba(244,114,182,.09), transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(94,234,212,.09), transparent 45%);
+  }
+
+  /* Turntable Mechanical Assembly */
+  .turntable-wrap {
+    position: relative; width: 320px; height: 320px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    user-select: none;
+  }
+  .platter-aura {
+    position: absolute; inset: 14px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent-a), var(--accent-b), var(--accent-c), var(--accent-a));
+    filter: blur(28px); opacity: .26; transition: opacity .6s ease, transform .6s ease;
+    animation: spin-slow 16s linear infinite;
+  }
+  body.is-playing .platter-aura { opacity: .58; transform: scale(1.05); }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  .platter-base {
+    position: relative; width: 292px; height: 292px; border-radius: 50%;
+    padding: 8px;
+    background: linear-gradient(145deg, #2a273d 0%, #0d0c16 48%, #1e1c30 100%);
+    box-shadow:
+      0 22px 55px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(255, 255, 255, 0.12),
+      inset 0 2px 6px rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+  }
+  .vinyl-mask {
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    overflow: hidden; background: #07070c;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.06);
+  }
+  .vinyl-rotor {
+    width: 100%; height: 100%;
+    animation: vinyl-spin 14s linear infinite;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+  body.is-playing .vinyl-rotor { animation-play-state: running; }
+  @keyframes vinyl-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .vinyl-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transform: scale(1.245);
+    filter: contrast(1.04) saturate(1.08);
+  }
+  /* Fixed specular light sheen over spinning vinyl (real physical reflections!) */
+  .vinyl-sheen {
+    position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background:
+      conic-gradient(
+        from 30deg,
+        rgba(255,255,255,0.14) 0deg,
+        rgba(255,255,255,0.01) 34deg,
+        transparent 110deg,
+        rgba(255,255,255,0.10) 185deg,
+        rgba(255,255,255,0.01) 225deg,
+        transparent 310deg,
+        rgba(255,255,255,0.14) 360deg
+      );
+    mix-blend-mode: screen;
+  }
+  /* Subtle Play/Pause hover reticle at center of vinyl */
+  .vinyl-center-btn {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.92);
+    width: 58px; height: 58px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.32);
+    background: rgba(11, 9, 20, 0.62); backdrop-filter: blur(8px);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: all .25s cubic-bezier(.22,1,.36,1);
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.55);
+  }
+  .platter-base:hover .vinyl-center-btn { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .platter-rpm {
+    position: absolute; bottom: 0; left: 6px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+    color: var(--muted); opacity: .78;
+  }
+
+  /* Mechanical SVG Tonearm */
+  .tonearm-svg {
+    position: absolute; top: -6px; right: -10px; width: 138px; height: 245px;
+    pointer-events: none; overflow: visible; z-index: 4;
+    filter: drop-shadow(0 10px 16px rgba(0,0,0,.65));
+  }
+  .tonearm-pivot-group {
+    transform-origin: 96px 42px;
+    transform: rotate(-23deg);
+    transition: transform .82s cubic-bezier(.22, 1, .36, 1);
+  }
+  body.is-playing .tonearm-pivot-group {
+    transform: rotate(6deg);
+  }
+  .stylus-led {
+    fill: #475569; transition: fill .4s ease, filter .4s ease;
+  }
+  body.is-playing .stylus-led {
+    fill: var(--accent-c);
+    filter: drop-shadow(0 0 6px var(--accent-c));
+  }
+
+  /* Right Stage: Editorial Masthead & Deck */
+  .hero-right { position: relative; z-index: 2; min-width: 0; }
+  .eyebrow-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .host-tag {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent-a); font-weight: 700;
+  }
+  .sep-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); opacity: .5; }
+  .ep-count-tag { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .8px; }
+
+  h1.show-title {
+    margin: 0 0 10px; font-size: clamp(32px, 4.4vw, 44px); font-weight: 850;
+    line-height: 1.12; letter-spacing: -0.02em;
+    background: linear-gradient(100deg, #ffffff 12%, #e9d5ff 55%, var(--accent-a) 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .desc { margin: 0 0 18px; color: #cbd5e1; font-size: 15px; }
-  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .btn-primary {
-    cursor: pointer; border: none; border-radius: 12px; padding: 10px 16px;
-    font-size: 14px; font-weight: 600; color: #04131c;
-    background: linear-gradient(135deg, var(--teal), var(--cyan));
-    box-shadow: 0 6px 18px rgba(45,212,191,.25); transition: transform .15s, opacity .15s;
+  .show-desc {
+    margin: 0 0 22px; font-family: var(--serif); font-size: 15.5px;
+    color: var(--text-2); line-height: 1.75; max-width: 520px;
   }
-  .btn-primary:hover { transform: translateY(-1px); opacity: .95; }
-  .btn-ghost {
-    cursor: pointer; border: 1px solid var(--border); border-radius: 12px; padding: 9px 14px;
-    font-size: 13px; color: #cbd5e1; background: rgba(15,23,42,.6); text-decoration: none;
+
+  /* Active Deck Console inside Hero */
+  .deck-console {
+    background: rgba(8, 7, 16, 0.58);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 22px; padding: 18px 20px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
   }
-  .rss-tip {
-    margin-top: 14px; padding: 12px 14px; border-radius: 12px; display: none;
-    background: rgba(15, 23, 42, .85); border: 1px solid rgba(56,189,248,.25);
-    font-size: 12px; color: #cbd5e1; text-align: left;
+  .now-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;
   }
-  .rss-code {
-    display: block; margin-top: 6px; padding: 8px 10px; border-radius: 8px;
-    background: #050811; color: #5eead4; font-family: ui-monospace, monospace;
-    word-break: break-all; font-size: 12px;
+  .now-badge {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent-c); font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
   }
-  .sec-head {
-    display: flex; justify-content: space-between; align-items: center;
-    margin: 30px 4px 14px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .5px;
+  .now-title {
+    font-size: 15px; font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 12px;
   }
+
+  /* Live 60fps Equalizer Canvas */
+  .eq-wrap {
+    position: relative; height: 48px; margin-bottom: 10px; border-radius: 10px; overflow: hidden;
+  }
+  #eqCanvas { width: 100%; height: 48px; display: block; }
+
+  /* Tactile Scrubber */
+  .scrub-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .time-lbl {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums; min-width: 40px;
+  }
+  .time-lbl.right { text-align: right; }
+  .scrub-track {
+    position: relative; flex: 1; height: 22px; display: flex; align-items: center;
+    cursor: pointer; touch-action: none;
+  }
+  .scrub-rail {
+    width: 100%; height: 5px; border-radius: 999px;
+    background: rgba(255,255,255,.11); overflow: hidden; position: relative;
+  }
+  .scrub-fill {
+    height: 100%; width: 0%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+    transition: width .08s linear;
+  }
+  .scrub-thumb {
+    position: absolute; left: 0%; top: 50%; transform: translate(-50%, -50%) scale(.85);
+    width: 14px; height: 14px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 0 3px rgba(192,132,252,.35), 0 0 14px var(--accent-c);
+    transition: transform .15s ease; pointer-events: none;
+  }
+  .scrub-track:hover .scrub-thumb, .scrub-track.dragging .scrub-thumb {
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+
+  /* Transport Controls */
+  .controls-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .transport-left { display: flex; align-items: center; gap: 8px; }
+  .play-main {
+    cursor: pointer; border: none; border-radius: 999px;
+    padding: 11px 22px; font-size: 14px; font-weight: 700; font-family: var(--sans);
+    color: #08070f;
+    background: linear-gradient(125deg, var(--accent-a) 0%, #a5f3fc 42%, var(--accent-b) 100%);
+    box-shadow: 0 10px 28px var(--glow), inset 0 1px 0 rgba(255,255,255,.55);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
+  }
+  .play-main:hover { transform: translateY(-1.5px) scale(1.02); box-shadow: 0 14px 34px var(--glow); }
+  .play-main:active { transform: scale(.97); }
+
+  .icon-btn {
+    cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,.04);
+    color: var(--text-2); border-radius: 12px; height: 40px; padding: 0 11px;
+    font-family: var(--mono); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    transition: all .18s ease;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,.09); border-color: var(--border-hi); color: #fff; }
+  .icon-btn.lit {
+    border-color: rgba(244,114,182,.5); color: var(--accent-c);
+    background: rgba(244,114,182,.12);
+  }
+  .transport-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  /* ---------- Section Header & Search ---------- */
+  .archive-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; margin: 38px 4px 18px; flex-wrap: wrap;
+  }
+  .archive-title {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .archive-title h2 {
+    margin: 0; font-size: 18px; font-weight: 750; letter-spacing: .3px; color: var(--text);
+  }
+  .archive-sub {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .search-box {
+    position: relative; width: 240px; max-width: 100%;
+  }
+  .search-box input {
+    width: 100%; padding: 8px 14px 8px 34px; border-radius: 999px;
+    background: rgba(255,255,255,.04); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; outline: none; font-family: var(--sans);
+    transition: border-color .2s, background .2s;
+  }
+  .search-box input:focus {
+    border-color: rgba(192,132,252,.55); background: rgba(255,255,255,.07);
+  }
+  .search-ico {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; color: var(--muted); pointer-events: none;
+  }
+
+  /* ---------- Collectible Vinyl-Sleeve Episode Cards ---------- */
+  .ep-list { display: flex; flex-direction: column; gap: 18px; }
   .ep-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-    padding: 22px; margin-bottom: 16px; backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 24px 26px;
+    backdrop-filter: blur(16px);
+    transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .25s ease;
   }
-  .ep-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-  .ep-num {
-    font-size: 11px; font-weight: 700; color: #042f2e; background: linear-gradient(90deg, var(--teal), var(--cyan));
-    padding: 2px 9px; border-radius: 999px; letter-spacing: .5px;
+  /* Mouse-following subtle neon spotlight */
+  .ep-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(192,132,252,.11), transparent 55%);
+    transition: opacity .35s ease;
   }
-  .ep-meta { font-size: 12px; color: var(--muted); }
-  .ep-title { margin: 0 0 8px; font-size: 18px; line-height: 1.4; color: #f8fafc; }
-  .ep-summary { margin: 0 0 12px; font-size: 14px; color: #cbd5e1; }
-  .takeaways { margin: 0 0 14px; padding-left: 18px; font-size: 13.5px; color: #cbd5e1; }
-  .takeaways li { margin-bottom: 5px; }
-  .player-wrap { background: rgba(8, 12, 24, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
-  audio { width: 100%; height: 42px; display: block; }
-  .player-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-  .speed-group { display: flex; gap: 6px; }
-  .sp-btn {
-    cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--muted);
-    border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 600;
+  .ep-card:hover::before { opacity: 1; }
+  .ep-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,.17);
+    box-shadow: 0 20px 50px rgba(0,0,0,.42);
   }
-  .sp-btn.active { border-color: rgba(45,212,191,.55); color: var(--teal); background: rgba(45,212,191,.1); }
-  .link-btn { font-size: 12.5px; color: var(--cyan); text-decoration: none; }
-  .link-btn:hover { text-decoration: underline; }
-  details.notes { margin-top: 12px; }
-  details.notes summary { cursor: pointer; font-size: 13px; color: var(--teal); user-select: none; }
-  pre.md {
-    white-space: pre-wrap; font-family: inherit; font-size: 13.5px; line-height: 1.75;
-    background: rgba(8, 12, 24, 0.85); padding: 16px; border-radius: 12px; color: #cbd5e1;
-    max-height: 440px; overflow-y: auto; border: 1px solid var(--border); margin-top: 10px;
+  .ep-card.is-active {
+    border-color: rgba(192,132,252,.48);
+    box-shadow: 0 22px 60px rgba(0,0,0,.52), 0 0 0 1px rgba(94,234,212,.16), inset 0 1px 0 rgba(255,255,255,.14);
   }
-  footer { text-align: center; margin-top: 36px; font-size: 12px; color: #64748b; }
-  .empty { text-align: center; padding: 40px; color: var(--muted); }
+
+  .ep-top-row {
+    display: flex; align-items: flex-start; gap: 18px;
+  }
+  .ep-play-disc {
+    flex-shrink: 0; width: 54px; height: 54px; border-radius: 50%;
+    cursor: pointer; border: 1px solid rgba(255,255,255,.16);
+    background:
+      radial-gradient(circle at center, rgba(11,9,20,.88) 0 14px, transparent 15px),
+      conic-gradient(from 40deg, #1b182c, #2f284a, #141222, #2b2442, #1b182c);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,.48);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    position: relative;
+  }
+  .ep-play-disc:hover {
+    transform: scale(1.07); border-color: var(--accent-a);
+    box-shadow: 0 10px 26px var(--glow);
+  }
+  .ep-card.is-active .ep-play-disc {
+    border-color: var(--accent-c);
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b), var(--accent-c));
+    color: #090811;
+    box-shadow: 0 0 24px var(--glow);
+  }
+
+  .ep-body { flex: 1; min-width: 0; }
+  .ep-meta-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 7px;
+  }
+  .side-pill {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 1px;
+    padding: 2px 9px; border-radius: 999px;
+    color: var(--accent-a); background: rgba(94,234,212,.11); border: 1px solid rgba(94,234,212,.25);
+  }
+  .ep-card.is-active .side-pill {
+    color: #090811; border-color: transparent;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  }
+  .playing-bars {
+    display: none; align-items: flex-end; gap: 2px; height: 12px; padding: 0 4px;
+  }
+  .ep-card.is-active.is-spin .playing-bars { display: inline-flex; }
+  .playing-bars i {
+    display: block; width: 2.5px; border-radius: 2px; background: var(--accent-c);
+    animation: eq-bounce .85s ease-in-out infinite alternate;
+  }
+  .playing-bars i:nth-child(2) { animation-delay: -.3s; background: var(--accent-b); }
+  .playing-bars i:nth-child(3) { animation-delay: -.55s; background: var(--accent-a); }
+  @keyframes eq-bounce {
+    from { height: 3px; }
+    to { height: 12px; }
+  }
+  .ep-meta-txt { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+  .ep-title {
+    margin: 0 0 8px; font-size: 19px; font-weight: 750; line-height: 1.38; color: var(--text);
+    cursor: pointer; transition: color .2s;
+  }
+  .ep-title:hover { color: var(--accent-a); }
+  .ep-summary {
+    margin: 0 0 16px; font-size: 14.5px; color: var(--text-2); line-height: 1.72;
+  }
+
+  /* Editorial Key Takeaways */
+  .takeaways-box {
+    display: grid; gap: 8px; margin-bottom: 18px;
+  }
+  .tk-item {
+    display: flex; gap: 11px; align-items: flex-start;
+    padding: 10px 13px; border-radius: 13px;
+    background: rgba(255,255,255,.028); border: 1px solid rgba(255,255,255,.055);
+    font-size: 13.5px; color: var(--text-2); line-height: 1.62;
+  }
+  .tk-num {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    color: var(--accent-b); background: rgba(192,132,252,.13);
+    padding: 2px 6px; border-radius: 6px; flex-shrink: 0; margin-top: 2px;
+  }
+
+  /* Card Footer Actions */
+  .ep-actions {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip-btn {
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 600;
+    font-family: var(--sans);
+    background: rgba(255,255,255,.045); border: 1px solid var(--border); color: var(--text-2);
+    transition: all .18s ease;
+  }
+  .chip-btn:hover {
+    background: rgba(255,255,255,.10); border-color: var(--border-hi); color: #fff;
+    transform: translateY(-1px);
+  }
+  .chip-btn.primary-chip {
+    color: var(--accent-a); border-color: rgba(94,234,212,.28); background: rgba(94,234,212,.08);
+  }
+  .chip-btn.primary-chip:hover {
+    background: rgba(94,234,212,.16); border-color: rgba(94,234,212,.5);
+  }
+
+  /* Bottom hairline progress inside active card */
+  .ep-progress-line {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: rgba(255,255,255,.05); overflow: hidden; opacity: 0; transition: opacity .25s;
+  }
+  .ep-card.is-active .ep-progress-line { opacity: 1; }
+  .ep-progress-line span {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+  }
+
+  /* ---------- Floating Glass Mini-Player Dock ---------- */
+  .dock {
+    position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 130%); width: min(740px, calc(100vw - 24px));
+    z-index: 40; border-radius: 20px; overflow: hidden;
+    background: var(--surface-strong); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: 0 20px 60px rgba(0,0,0,.7), 0 0 32px rgba(192,132,252,.15);
+    transition: transform .42s cubic-bezier(.22,1,.36,1);
+  }
+  .dock.visible { transform: translate(-50%, 0); }
+  .dock-bar {
+    height: 3px; width: 100%; background: rgba(255,255,255,.08); cursor: pointer;
+  }
+  .dock-bar-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+  }
+  .dock-inner {
+    display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  }
+  .dock-disc {
+    width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.22); cursor: pointer;
+  }
+  .dock-disc img {
+    width: 100%; height: 100%; object-fit: cover; transform: scale(1.25);
+    animation: vinyl-spin 10s linear infinite; animation-play-state: paused;
+  }
+  body.is-playing .dock-disc img { animation-play-state: running; }
+  .dock-meta { flex: 1; min-width: 0; cursor: pointer; }
+  .dock-title {
+    font-size: 13.5px; font-weight: 700; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dock-time { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .dock-btns { display: flex; align-items: center; gap: 6px; }
+  .dock-play {
+    cursor: pointer; border: none; width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+    color: #090811; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800;
+  }
+
+  /* ---------- Editorial Reading Sheet (Markdown Drawer) & Subscribe Modal ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(5, 4, 12, 0.72); backdrop-filter: blur(10px);
+    display: none; align-items: flex-end; justify-content: center; padding: 16px;
+  }
+  .overlay.open { display: flex; animation: fade-in .22s ease; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .sheet {
+    width: min(760px, 100%); max-height: 86vh;
+    background: #121020; border: 1px solid rgba(255,255,255,.14);
+    border-radius: 26px; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,.78);
+    animation: slide-up .28s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes slide-up { from { transform: translateY(28px); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 22px; border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+  }
+  .sheet-title { font-size: 16px; font-weight: 750; color: var(--text); margin: 0; }
+  .sheet-body {
+    padding: 22px 26px 32px; overflow-y: auto; font-size: 15px; line-height: 1.85; color: var(--text-2);
+  }
+  .sheet-body h1, .sheet-body h2, .sheet-body h3 {
+    color: var(--text); margin: 22px 0 10px; line-height: 1.38;
+  }
+  .sheet-body h1 { font-size: 21px; }
+  .sheet-body h2 { font-size: 17px; color: var(--accent-a); }
+  .sheet-body h3 { font-size: 15.5px; color: var(--accent-b); }
+  .sheet-body p { margin: 0 0 13px; }
+  .sheet-body ul { margin: 0 0 14px; padding-left: 20px; }
+  .sheet-body li { margin-bottom: 6px; }
+  .sheet-body blockquote {
+    margin: 14px 0; padding: 12px 16px; border-left: 3px solid var(--accent-c);
+    background: rgba(244,114,182,.07); border-radius: 0 12px 12px 0; color: #f3e8ff;
+  }
+  .sheet-body strong { color: #fff; }
+  .speaker-pill {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--accent-a); background: rgba(94,234,212,.12);
+    border: 1px solid rgba(94,234,212,.25); padding: 1px 8px; border-radius: 999px;
+    margin-right: 6px;
+  }
+
+  /* Subscribe Modal */
+  .modal-center { align-items: center; }
+  .sub-box {
+    width: min(520px, 100%); background: #131122;
+    border: 1px solid rgba(255,255,255,.15); border-radius: 26px; padding: 24px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.78);
+    animation: slide-up .24s cubic-bezier(.22,1,.36,1);
+  }
+  .rss-code-box {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(6,5,14,.85); border: 1px solid rgba(94,234,212,.28);
+    border-radius: 14px; padding: 10px 12px; margin: 14px 0 16px;
+  }
+  .rss-code-box code {
+    flex: 1; font-family: var(--mono); font-size: 12px; color: var(--accent-a);
+    word-break: break-all;
+  }
+  .app-guides { display: grid; gap: 9px; margin-bottom: 16px; }
+  .app-row {
+    padding: 10px 13px; border-radius: 12px;
+    background: rgba(255,255,255,.035); border: 1px solid var(--border);
+    font-size: 13px; color: var(--text-2);
+  }
+  .app-row b { color: var(--text); }
+
+  /* Floating Toast */
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translate(-50%, -140%);
+    z-index: 100; padding: 10px 18px; border-radius: 999px;
+    background: rgba(18, 16, 33, 0.94); border: 1px solid rgba(94,234,212,.45);
+    color: var(--accent-a); font-size: 13px; font-weight: 600;
+    box-shadow: 0 14px 40px rgba(0,0,0,.6); backdrop-filter: blur(14px);
+    transition: transform .32s cubic-bezier(.22,1,.36,1);
+    white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { transform: translate(-50%, 0); }
+
+  footer {
+    text-align: center; margin-top: 52px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.06);
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .8px;
+  }
+  .empty-state {
+    text-align: center; padding: 56px 20px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+  }
+
+  /* ---------- Responsive Mobile Polish ---------- */
+  @media (max-width: 860px) {
+    .deck-stage {
+      grid-template-columns: 1fr; gap: 22px; padding: 24px 18px 22px; border-radius: 26px;
+    }
+    .turntable-wrap { width: 256px; height: 256px; }
+    .platter-base { width: 234px; height: 234px; }
+    .tonearm-svg { width: 112px; height: 200px; top: -6px; right: -6px; }
+    .eyebrow-row { justify-content: center; }
+    h1.show-title, .show-desc { text-align: center; margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 560px) {
+    .shell { padding: 14px 14px 118px; }
+    .ep-card { padding: 18px 16px; border-radius: 20px; }
+    .ep-top-row { gap: 13px; }
+    .ep-play-disc { width: 46px; height: 46px; }
+    .ep-title { font-size: 16.5px; }
+    .controls-row { justify-content: center; }
+    .play-main { padding: 10px 18px; font-size: 13.5px; }
+    .sheet { max-height: 90vh; border-radius: 22px 22px 0 0; }
+    .overlay { padding: 0; }
+    .overlay.modal-center { padding: 16px; }
+    .sheet-body { padding: 18px 18px 28px; }
+    .dock-inner { gap: 9px; padding: 9px 11px; }
+    .hide-xs { display: none !important; }
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <img class="cover" src="./cover.jpg?v=1798613342" alt="微风香水巨星" />
-      <div style="flex:1;">
-        <div class="author">Bruce Wayne</div>
-        <h1>微风香水巨星</h1>
-        <p class="desc">把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</p>
-        <div class="hero-actions">
-          <button class="btn-primary" onclick="copyRss()">📡 复制播客 RSS 订阅</button>
-          <button class="btn-ghost" onclick="toggleRssTip()">如何用播客 App 追更？</button>
+  <div class="backdrop">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="horizon-grid"></div>
+  <div class="grain"></div>
+  <div class="toast" id="toast"></div>
+
+  <audio id="deckAudio" preload="metadata"></audio>
+
+  <div class="shell">
+    <!-- Top Bar -->
+    <nav class="topbar">
+      <div class="brand-chip">
+        <span class="on-air-dot"></span>
+        <span id="onAirLabel">STANDBY · FM 98.6</span>
+      </div>
+      <div class="top-controls">
+        <div class="vibe-switch" role="group" aria-label="切换氛围光影">
+          <button class="vibe-btn active" data-vibe="bay" onclick="setVibe('bay')">午夜湾区</button>
+          <button class="vibe-btn" data-vibe="sunset" onclick="setVibe('sunset')">落日磁带</button>
+          <button class="vibe-btn" data-vibe="ice" onclick="setVibe('ice')">冰蓝赛博</button>
         </div>
-        <div class="rss-tip" id="rssTip">
-          <div>在 <b>Apple 播客</b>（资料库 → 右上角 … → 通过 URL 关注节目）、<b>Pocket Casts</b>（发现 → 粘贴到搜索框）或 <b>AntennaPod</b>（通过 RSS 地址添加）中粘贴下方链接，即可自动接收每天更新：</div>
-          <code class="rss-code" id="rssCode">https://yipeisong.github.io/breeze/rss.xml</code>
+        <button class="rss-pill" onclick="openSubModal()">📡 订阅 RSS</button>
+      </div>
+    </nav>
+
+    <!-- Hi-Fi Vinyl Turntable Hero -->
+    <section class="deck-stage" id="heroStage">
+      <div class="turntable-wrap">
+        <div class="platter-aura"></div>
+        <div class="platter-base" onclick="togglePlayCurrent()" title="点击黑胶播放 / 暂停">
+          <div class="vinyl-mask">
+            <div class="vinyl-rotor">
+              <img class="vinyl-img" src="./cover.jpg?v=1798613342" alt="微风香水巨星" />
+            </div>
+            <div class="vinyl-sheen"></div>
+          </div>
+          <div class="vinyl-center-btn" id="vinylCenterIcon">▶</div>
+        </div>
+        <div class="platter-rpm">33⅓ RPM · STEREO</div>
+
+        <!-- Articulated Mechanical Chrome Tonearm -->
+        <svg class="tonearm-svg" viewBox="0 0 140 245" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="45%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <radialGradient id="pivotCap" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="60%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </radialGradient>
+          </defs>
+          <!-- Base mount -->
+          <circle cx="96" cy="42" r="24" fill="#131122" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+          <circle cx="96" cy="42" r="17" fill="url(#pivotCap)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <g class="tonearm-pivot-group">
+            <!-- Counterweight -->
+            <rect x="88" y="8" width="16" height="18" rx="4" fill="url(#chrome)" stroke="#0f172a" stroke-width="1"/>
+            <!-- Pivot collar -->
+            <circle cx="96" cy="42" r="9" fill="#cbd5e1"/>
+            <circle cx="96" cy="42" r="4" fill="#0f172a"/>
+            <!-- S-shaped Tonearm Tube -->
+            <path d="M96 42 C96 108, 92 146, 62 184" stroke="url(#chrome)" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M96 42 C96 108, 92 146, 62 184" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
+            <!-- Headshell & Cartridge -->
+            <g transform="translate(56 188) rotate(36)">
+              <rect x="-8" y="-11" width="16" height="28" rx="4" fill="#1e1b2e" stroke="url(#chrome)" stroke-width="1.4"/>
+              <line x1="8" y1="6" x2="15" y2="10" stroke="url(#chrome)" stroke-width="2" stroke-linecap="round"/>
+              <circle class="stylus-led" cx="0" cy="11" r="3"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-right">
+        <div class="eyebrow-row">
+          <span class="host-tag">Bruce Wayne</span>
+          <span class="sep-dot"></span>
+          <span class="ep-count-tag" id="epCountTag">VOL. 01 · HI-FI AUDIO BRIEFING</span>
+        </div>
+        <h1 class="show-title">微风香水巨星</h1>
+        <p class="show-desc">把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</p>
+
+        <div class="deck-console">
+          <div class="now-row">
+            <span class="now-badge" id="nowBadge">✦ READY TO SPIN</span>
+            <span class="ep-meta-txt" id="nowMeta">—</span>
+          </div>
+          <div class="now-title" id="nowTitle">放上唱针，开启今晚的前沿对话</div>
+
+          <div class="eq-wrap">
+            <canvas id="eqCanvas"></canvas>
+          </div>
+
+          <div class="scrub-row">
+            <span class="time-lbl" id="curTime">00:00</span>
+            <div class="scrub-track" id="scrubTrack">
+              <div class="scrub-rail"><div class="scrub-fill" id="scrubFill"></div></div>
+              <div class="scrub-thumb" id="scrubThumb"></div>
+            </div>
+            <span class="time-lbl right" id="totTime">00:00</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="transport-left">
+              <button class="play-main" id="heroPlayBtn" onclick="togglePlayCurrent()">
+                <span id="heroPlayIco">▶</span>
+                <span id="heroPlayTxt">放上唱针</span>
+              </button>
+              <button class="icon-btn" onclick="seekBy(-15)" title="后退 15 秒">-15s</button>
+              <button class="icon-btn" onclick="seekBy(30)" title="快进 30 秒">+30s</button>
+            </div>
+            <div class="transport-right">
+              <button class="icon-btn" id="speedBtn" onclick="cycleSpeed()" title="切换倍速">1.0x</button>
+              <button class="icon-btn" id="sleepBtn" onclick="cycleSleep()" title="睡眠定时关闭">🌙 定时</button>
+              <button class="icon-btn hide-xs" id="heroNotesBtn" onclick="openCurrentNotes()" title="阅读本期深度文稿">📖 文稿</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="sec-head">
-      <span>全部单集（共 1 期）</span>
-      <span>每日精选前沿对话</span>
+    <!-- Episode Archive -->
+    <div class="archive-head">
+      <div class="archive-title">
+        <h2>黑胶单集目录</h2>
+        <span class="archive-sub" id="archiveSub">1 TRACKS · DAILY CURATED</span>
+      </div>
+      <div class="search-box" id="searchWrap" style="display:none;">
+        <span class="search-ico">⌕</span>
+        <input type="search" id="searchInput" placeholder="搜索标题或核心洞见..." oninput="renderEpisodes()" />
+      </div>
     </div>
 
-    <main>
-      
-      <article class="ep-card">
-        <div class="ep-top">
-          <span class="ep-num">EP.01</span>
-          <span class="ep-meta">2026-12-30 12:13 · 7分20秒 · 10.07 MB</span>
+    <main class="ep-list" id="epList"></main>
+
+    <footer>
+      微风香水巨星 · HOSTED BY Bruce Wayne · VINYL HI-FI STREAMING
+    </footer>
+  </div>
+
+  <!-- Floating Mini-Player Dock -->
+  <div class="dock" id="miniDock">
+    <div class="dock-bar" id="dockBar"><div class="dock-bar-fill" id="dockFill"></div></div>
+    <div class="dock-inner">
+      <div class="dock-disc" onclick="scrollToHero()" title="回到黑胶唱机">
+        <img src="./cover.jpg?v=1798613342" alt="微风香水巨星" />
+      </div>
+      <div class="dock-meta" onclick="scrollToHero()">
+        <div class="dock-title" id="dockTitle">微风香水巨星</div>
+        <div class="dock-time" id="dockTime">00:00 / 00:00</div>
+      </div>
+      <div class="dock-btns">
+        <button class="icon-btn hide-xs" style="height:34px;padding:0 9px;" onclick="seekBy(-15)">-15s</button>
+        <button class="dock-play" id="dockPlayBtn" onclick="togglePlayCurrent()">▶</button>
+        <button class="icon-btn hide-xs" style="height:34px;padding:0 9px;" onclick="seekBy(30)">+30s</button>
+        <button class="icon-btn" style="height:34px;padding:0 9px;" id="dockSpeedBtn" onclick="cycleSpeed()">1.0x</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Reading Drawer (Show Notes) -->
+  <div class="overlay" id="notesOverlay" onclick="if(event.target===this) closeNotes()">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head">
+        <div style="min-width:0;">
+          <div class="ep-meta-txt" id="sheetEpNum" style="color:var(--accent-a);margin-bottom:2px;">SHOW NOTES</div>
+          <h3 class="sheet-title" id="sheetTitle"></h3>
         </div>
-        <h3 class="ep-title">Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测</h3>
-        <p class="ep-summary">在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。</p>
-        <ul class="takeaways"><li>发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。</li><li>3D能力矩阵：Logan指出好模型需要能力、性格与诚实行为的交汇，缺乏底层智能的协作只会变成“最会胡说八道的家伙”。</li><li>个人Agent的主动性悖论：真正的护城河不是把个人生活变成第二份工作，而是懂得何时保持克制，替你过滤杂事。</li><li>Agent Swarms从盲从走向建设性分歧：未来模型不能只会说“你说得对”，而需像市场经济一样通过谈判、博弈与共享日志完成长周期协作。</li><li>科学发现与精准医疗临界点：Camo Labs案例中罕见病精准医疗准确率半年内从个位数飙升至80%，Logan乐观预测AI最早在2027年攻克第一种癌症。</li><li>生成式媒体走向“乐器化”：以Lyria 4和Nano Banana为代表的工具不再主打一键抽卡，而是定位为赋能创作者协作的乐器。</li></ul>
-        <div class="player-wrap">
-          <audio id="aud-0" controls preload="metadata" src="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261230_121355_8bf6ab7f75.mp3"></audio>
-          <div class="player-actions">
-            <div class="speed-group">
-              <button class="sp-btn active" onclick="setSpeed('aud-0', 1.0, this)">1.0x</button>
-              <button class="sp-btn" onclick="setSpeed('aud-0', 1.2, this)">1.2x</button>
-              <button class="sp-btn" onclick="setSpeed('aud-0', 1.5, this)">1.5x</button>
-            </div>
-            <div style="display:flex; gap:12px; align-items:center;">
-              <a class="link-btn" href="https://www.youtube.com/watch?v=6XL5RtYNyTc" target="_blank" rel="noopener">↗ 原访谈链接</a>
-              <a class="link-btn" href="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261230_121355_8bf6ab7f75.mp3" download>⬇ 下载 MP3</a>
-            </div>
-          </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button class="icon-btn" style="height:34px;" id="sheetPlayBtn" onclick="playSheetEpisode()">▶ 边听边看</button>
+          <button class="icon-btn hide-xs" style="height:34px;" onclick="bumpFont(-1)">A-</button>
+          <button class="icon-btn hide-xs" style="height:34px;" onclick="bumpFont(1)">A+</button>
+          <button class="icon-btn" style="height:34px;" onclick="closeNotes()">✕</button>
         </div>
-        <details class="notes"><summary>阅读完整文字版洞见笔记</summary><pre class="md"># Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </div>
 
-&gt; 在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。
-
-- 模式：`briefing` | 模型：`gemini-helium`
-
-## 核心洞见速览
-
-- 发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。
-- 3D能力矩阵：Logan指出好模型需要能力、性格与诚实行为的交汇，缺乏底层智能的协作只会变成“最会胡说八道的家伙”。
-- 个人Agent的主动性悖论：真正的护城河不是把个人生活变成第二份工作，而是懂得何时保持克制，替你过滤杂事。
-- Agent Swarms从盲从走向建设性分歧：未来模型不能只会说“你说得对”，而需像市场经济一样通过谈判、博弈与共享日志完成长周期协作。
-- 科学发现与精准医疗临界点：Camo Labs案例中罕见病精准医疗准确率半年内从个位数飙升至80%，Logan乐观预测AI最早在2027年攻克第一种癌症。
-- 生成式媒体走向“乐器化”：以Lyria 4和Nano Banana为代表的工具不再主打一键抽卡，而是定位为赋能创作者协作的乐器。
-
----
-
-### 核心结论
-
-**[01]** _(沉稳清晰)_ 这期复盘的是a16z最新的一场深度访谈。主持人请来了Google Gemini团队的两位核心人物，负责模型侧Pre-training、Post-training与RL的Melvin，以及负责Google AI Studio、Gemini API和Antigravity的产品生态负责人Logan。
-
-**[02]** _(强调重点)_ 整场对话信息量极高，核心就释放了两个重磅信号：一是Google已经彻底扭转了大公司发布慢的惯性，进入28天内连续发布两个前沿模型的快速迭代周期；二是他们正在把赌注押在Agent集群的博弈协作，以及2027年AI在科学发现与医疗领域的实质性突破上。
-
-### 洞见一：研发飞轮与3D能力矩阵
-
-**[03]** _(客观分析)_ 先看大家最关心的发布节奏。Melvin坦言，过去模型发布要隔200多天，现在之所以能缩到28天双发，是因为Pre-training、Post-training和RL团队已经紧密融合成一个共同开发的闭环。面对外界批评，他们不再等半年，而是直接把用户的主观感受转化为内部可量化的爬坡目标。
-
-**[04]** _(自然聊天)_ 支撑这个速度的，是一个极其庞大的内测飞轮。不只是Google内部的10万名工程师，几乎百分之百的员工，包括律师、销售和市场，每天都在用内部版AI提供反馈。他们甚至有一个由顶尖Agentic编程专家组成的内部聊天室，专门用来压测前沿模型。
-
-**[05]** _(强调重点)_ 顺着这个点往下看，Logan抛出了一句非常犀利的原话。他说好模型是底层能力、性格和诚实行为在3D矩阵里的精准交汇。如果光有性格却没有底层智能，模型只会变成最会胡说八道的家伙。而代号Neon的新模型，重点就在消除很多模型只在软件工程孤岛表现好的割裂感，同时扭转推理模型普及后写作质量下滑的通病。
-
-### 洞见二：个人Agent的主动性悖论
-
-**[06]** _(客观分析)_ 聊到Agent产品，Logan提出了一个非常反常识的批判。他认为现在很多Agent其实是在把你的个人生活变成第二份兼职工作，疯狂追求生产力最大化，不停提醒你去回那些本来可以忽略的邮件。
-
-**[07]** _(沉稳清晰)_ 真正理想的Agent护城河，在于懂得何时保持主动、何时保持克制，替你挡掉杂事，留出陪伴家人的时间。而在交互形态上，Melvin最看好连续的文本流，就像发短信一样门槛极低。只要在用户原本习惯的界面里出现，比如扫描账单帮你揪出快自动续费的遗忘订阅，就能极快建立信任。
-
-**[08]** _(强调重点)_ 主持人也给出一组很关键的数据：目前全美只有6%的家庭为AI订阅付费，虽然周活已超10亿，但产品化还远未完成。不过在信任跨越上已经有了苗头，有产品在3周内就让30%到35%的用户愿意交出信用卡凭证。未来通用Agent和垂直Agent会并存，毕竟拆分上下文才能避免财务和社交等不同场景的性格污染。
-
-### 洞见三：Agent Swarms与建设性分歧
-
-**[09]** _(客观分析)_ 再往底层看，Melvin把扩展模型结果的三大路径总结为：智能度、思考时间，以及Agent集群，也就是Swarms。未来的Swarms不是传统的主从架构，而是点对点的平等节点，通过共享工作日志认领任务并加锁避免重复。用户界面里甚至会出现一个成本、质量与延迟的三角旋钮，只要你不在乎钱和时间，系统就能调度10万个节点协同干活。
-
-**[10]** _(强调重点)_ 但Logan一针见血地指出了技术瓶颈：为什么模型还没把Swarms完全内化？因为现在的训练依赖几小时内能出结果的可验证基准测试，而像集群开发整款游戏这种长周期任务，极难自动验证，导致训练闭环太慢。
-
-**[11]** _(自然聊天)_ 这里面最精彩的一段碰撞，是关于建设性分歧。主持人提出，应该把Swarms当成市场经济系统，让不同目标的Agent相互博弈。Melvin深表赞同，他直言现在的模型太爱说“你说得完全对”，未来必须教会Agent去谈判、建立共识，甚至在必要时提出反对。就像墨西哥二手车电商Kavak创始人做的实验一样，让不同策略的Agent在长周期销售中相互竞争甚至淘汰。
-
-### 洞见四：售卖智能与2027医疗突破
-
-**[12]** _(沉稳清晰)_ 谈到Alphabet的长期商业模式，Logan用了一句话概括：售卖智能。依托全栈AI战略，从底层的TPU算力、Token业务，一路延伸到按结果付费。而他们最寄予厚望的战场，是科学发现与医疗健康。
-
-**[13]** _(强调重点)_ Melvin分享了初创公司Camo Labs的案例，早期模型不仅能识别出百万分之一的罕见基因突变，还能协助医生设计一人一药的定制化方案，把原本跨医院奔波的流程彻底闭环。更惊人的是，相关基准测试的准确率在6个月前还只是个位数，如今已经飙升到了80%。
-
-**[14]** _(自然聊天)_ 基于这种斜率，当被问到AI何时能治愈第一种癌症时，Logan脱口而出：2027年，我非常乐观。他还预测2027年的Google I/O上就能看到AI助力的重大科学发现，到了2028年，连资源匮乏地区的本科生都能借助AI成为公民科学家，做出同等量级的突破。
-
-### 洞见五：生成式媒体的乐器化
-
-**[15]** _(客观分析)_ 最后他们还聊到了本周发布的音乐模型Lyria 4和图像模型Nano Banana。Logan反复强调，Google刻意把它们定位为用于协作的工具，而不是单纯一键抽卡的生成模型。主持人把这个理念总结得非常到位：你们是在把模型做成乐器，而不是替代人类的音乐家。
-
-**[16]** _(自然聊天)_ 现在创作者可以一边哼唱人声让模型延展，一边让Agent调度Nano Banana修改封面排版；大量游戏开发者也在用CLI调用整套工具链组装游戏资产。在消费级场景里，创作本身正在变成一种新的消遣方式。
-
-### 总结启发
-
-**[17]** _(沉稳清晰)_ 整场访谈收尾时，两位嘉宾的愿景特别能代表Google当下的野心：Melvin希望AI能在医疗这种高信任门槛领域实现突破，认为这比编程标准更高；Logan则希望Google能长期稳在技术前沿，摆脱追赶者心态，以领先者的姿态释放创造力。
-
-**[18]** _(强调重点)_ 听完这场对话，最值得带走的判断是：大厂的反击已经从单纯比拼模型跑分，转向了全栈研发闭环、Agent信任边界重构以及高价值行业落地。AI的下半场，比拼的不是谁更会生成，而是谁能真正嵌入工作流与科学发现的深水区。
-</pre></details>
-      </article>
-    </main>
-
-    <footer>微风香水巨星 · Hosted by Bruce Wayne</footer>
+  <!-- Subscribe RSS Modal -->
+  <div class="overlay modal-center" id="subOverlay" onclick="if(event.target===this) closeSubModal()">
+    <div class="sub-box" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <h3 style="margin:0;font-size:18px;">📡 订阅「微风香水巨星」</h3>
+        <button class="icon-btn" style="height:34px;" onclick="closeSubModal()">✕</button>
+      </div>
+      <p style="margin:8px 0 0;font-size:13.5px;color:var(--text-2);">
+        复制下方专属 RSS 地址粘贴到任意播客 App，以后每天新节目会自动推送到你的手机，上车即听：
+      </p>
+      <div class="rss-code-box">
+        <code id="rssModalCode">https://yipeisong.github.io/breeze/rss.xml</code>
+        <button class="rss-pill" onclick="copyRss()">复制</button>
+      </div>
+      <div class="app-guides">
+        <div class="app-row"><b>Apple 播客（iPhone）：</b>资料库 → 右上角「…」→「通过 URL 关注节目」→ 粘贴订阅</div>
+        <div class="app-row"><b>Pocket Casts（安卓 / iOS）：</b>底部「发现」→ 直接粘贴到顶部搜索框 → 点击订阅</div>
+        <div class="app-row"><b>AntennaPod / 小宇宙 / Overcast：</b>添加播客 → 通过 RSS 链接导入</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="play-main" style="padding:9px 18px;font-size:13px;" onclick="copyRss()">一键复制 RSS 链接</button>
+      </div>
+    </div>
   </div>
 
 <script>
-const RSS_URL = "https://yipeisong.github.io/breeze/rss.xml";
-function copyRss() {
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(RSS_URL).then(() => alert('已复制 RSS 订阅链接！粘贴到 Apple 播客 / Pocket Casts / AntennaPod 即可订阅追更。'));
-  } else {
-    document.getElementById('rssTip').style.display = 'block';
+const EPISODES = [{"id": "20261230_121355_Google_Gemini核心团队复盘_28天双发前沿模型_个人Agen", "num": 1, "title": "Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测", "summary": "在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。", "key_takeaways": ["发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。", "3D能力矩阵：Logan指出好模型需要能力、性格与诚实行为的交汇，缺乏底层智能的协作只会变成“最会胡说八道的家伙”。", "个人Agent的主动性悖论：真正的护城河不是把个人生活变成第二份工作，而是懂得何时保持克制，替你过滤杂事。", "Agent Swarms从盲从走向建设性分歧：未来模型不能只会说“你说得对”，而需像市场经济一样通过谈判、博弈与共享日志完成长周期协作。", "科学发现与精准医疗临界点：Camo Labs案例中罕见病精准医疗准确率半年内从个位数飙升至80%，Logan乐观预测AI最早在2027年攻克第一种癌症。", "生成式媒体走向“乐器化”：以Lyria 4和Nano Banana为代表的工具不再主打一键抽卡，而是定位为赋能创作者协作的乐器。"], "created_at": "2026-12-30 12:13", "duration_sec": 440, "size_mb": 10.07, "audio_url": "https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261230_121355_8bf6ab7f75.mp3", "source": "https://www.youtube.com/watch?v=6XL5RtYNyTc", "transcript_md": "# Google Gemini核心团队复盘：28天双发前沿模型、个人Agent的主动性悖论与2027癌症攻克预测\n\n> 在最新一期《The a16z Show》深度访谈中，Google Gemini模型负责人Melvin与产品生态负责人Logan罕见同框，拆解了Google如何将发布周期压缩至28天内双发前沿模型。他们深入探讨了个人Agent信任边界、Swarms集群的非中心化博弈协作，以及AI在医疗领域从个位数准确率飙升至80%的惊人跃迁。\n\n- 模式：`briefing` | 模型：`gemini-helium`\n\n## 核心洞见速览\n\n- 发布节奏剧变：Gemini研发闭环融合，从间隔200多天压缩到28天连续发布两个前沿模型，依靠全员内测飞轮将用户主观感受转化为爬坡目标。\n- 3D能力矩阵：Logan指出好模型需要能力、性格与诚实行为的交汇，缺乏底层智能的协作只会变成“最会胡说八道的家伙”。\n- 个人Agent的主动性悖论：真正的护城河不是把个人生活变成第二份工作，而是懂得何时保持克制，替你过滤杂事。\n- Agent Swarms从盲从走向建设性分歧：未来模型不能只会说“你说得对”，而需像市场经济一样通过谈判、博弈与共享日志完成长周期协作。\n- 科学发现与精准医疗临界点：Camo Labs案例中罕见病精准医疗准确率半年内从个位数飙升至80%，Logan乐观预测AI最早在2027年攻克第一种癌症。\n- 生成式媒体走向“乐器化”：以Lyria 4和Nano Banana为代表的工具不再主打一键抽卡，而是定位为赋能创作者协作的乐器。\n\n---\n\n### 核心结论\n\n**[01]** _(沉稳清晰)_ 这期复盘的是a16z最新的一场深度访谈。主持人请来了Google Gemini团队的两位核心人物，负责模型侧Pre-training、Post-training与RL的Melvin，以及负责Google AI Studio、Gemini API和Antigravity的产品生态负责人Logan。\n\n**[02]** _(强调重点)_ 整场对话信息量极高，核心就释放了两个重磅信号：一是Google已经彻底扭转了大公司发布慢的惯性，进入28天内连续发布两个前沿模型的快速迭代周期；二是他们正在把赌注押在Agent集群的博弈协作，以及2027年AI在科学发现与医疗领域的实质性突破上。\n\n### 洞见一：研发飞轮与3D能力矩阵\n\n**[03]** _(客观分析)_ 先看大家最关心的发布节奏。Melvin坦言，过去模型发布要隔200多天，现在之所以能缩到28天双发，是因为Pre-training、Post-training和RL团队已经紧密融合成一个共同开发的闭环。面对外界批评，他们不再等半年，而是直接把用户的主观感受转化为内部可量化的爬坡目标。\n\n**[04]** _(自然聊天)_ 支撑这个速度的，是一个极其庞大的内测飞轮。不只是Google内部的10万名工程师，几乎百分之百的员工，包括律师、销售和市场，每天都在用内部版AI提供反馈。他们甚至有一个由顶尖Agentic编程专家组成的内部聊天室，专门用来压测前沿模型。\n\n**[05]** _(强调重点)_ 顺着这个点往下看，Logan抛出了一句非常犀利的原话。他说好模型是底层能力、性格和诚实行为在3D矩阵里的精准交汇。如果光有性格却没有底层智能，模型只会变成最会胡说八道的家伙。而代号Neon的新模型，重点就在消除很多模型只在软件工程孤岛表现好的割裂感，同时扭转推理模型普及后写作质量下滑的通病。\n\n### 洞见二：个人Agent的主动性悖论\n\n**[06]** _(客观分析)_ 聊到Agent产品，Logan提出了一个非常反常识的批判。他认为现在很多Agent其实是在把你的个人生活变成第二份兼职工作，疯狂追求生产力最大化，不停提醒你去回那些本来可以忽略的邮件。\n\n**[07]** _(沉稳清晰)_ 真正理想的Agent护城河，在于懂得何时保持主动、何时保持克制，替你挡掉杂事，留出陪伴家人的时间。而在交互形态上，Melvin最看好连续的文本流，就像发短信一样门槛极低。只要在用户原本习惯的界面里出现，比如扫描账单帮你揪出快自动续费的遗忘订阅，就能极快建立信任。\n\n**[08]** _(强调重点)_ 主持人也给出一组很关键的数据：目前全美只有6%的家庭为AI订阅付费，虽然周活已超10亿，但产品化还远未完成。不过在信任跨越上已经有了苗头，有产品在3周内就让30%到35%的用户愿意交出信用卡凭证。未来通用Agent和垂直Agent会并存，毕竟拆分上下文才能避免财务和社交等不同场景的性格污染。\n\n### 洞见三：Agent Swarms与建设性分歧\n\n**[09]** _(客观分析)_ 再往底层看，Melvin把扩展模型结果的三大路径总结为：智能度、思考时间，以及Agent集群，也就是Swarms。未来的Swarms不是传统的主从架构，而是点对点的平等节点，通过共享工作日志认领任务并加锁避免重复。用户界面里甚至会出现一个成本、质量与延迟的三角旋钮，只要你不在乎钱和时间，系统就能调度10万个节点协同干活。\n\n**[10]** _(强调重点)_ 但Logan一针见血地指出了技术瓶颈：为什么模型还没把Swarms完全内化？因为现在的训练依赖几小时内能出结果的可验证基准测试，而像集群开发整款游戏这种长周期任务，极难自动验证，导致训练闭环太慢。\n\n**[11]** _(自然聊天)_ 这里面最精彩的一段碰撞，是关于建设性分歧。主持人提出，应该把Swarms当成市场经济系统，让不同目标的Agent相互博弈。Melvin深表赞同，他直言现在的模型太爱说“你说得完全对”，未来必须教会Agent去谈判、建立共识，甚至在必要时提出反对。就像墨西哥二手车电商Kavak创始人做的实验一样，让不同策略的Agent在长周期销售中相互竞争甚至淘汰。\n\n### 洞见四：售卖智能与2027医疗突破\n\n**[12]** _(沉稳清晰)_ 谈到Alphabet的长期商业模式，Logan用了一句话概括：售卖智能。依托全栈AI战略，从底层的TPU算力、Token业务，一路延伸到按结果付费。而他们最寄予厚望的战场，是科学发现与医疗健康。\n\n**[13]** _(强调重点)_ Melvin分享了初创公司Camo Labs的案例，早期模型不仅能识别出百万分之一的罕见基因突变，还能协助医生设计一人一药的定制化方案，把原本跨医院奔波的流程彻底闭环。更惊人的是，相关基准测试的准确率在6个月前还只是个位数，如今已经飙升到了80%。\n\n**[14]** _(自然聊天)_ 基于这种斜率，当被问到AI何时能治愈第一种癌症时，Logan脱口而出：2027年，我非常乐观。他还预测2027年的Google I/O上就能看到AI助力的重大科学发现，到了2028年，连资源匮乏地区的本科生都能借助AI成为公民科学家，做出同等量级的突破。\n\n### 洞见五：生成式媒体的乐器化\n\n**[15]** _(客观分析)_ 最后他们还聊到了本周发布的音乐模型Lyria 4和图像模型Nano Banana。Logan反复强调，Google刻意把它们定位为用于协作的工具，而不是单纯一键抽卡的生成模型。主持人把这个理念总结得非常到位：你们是在把模型做成乐器，而不是替代人类的音乐家。\n\n**[16]** _(自然聊天)_ 现在创作者可以一边哼唱人声让模型延展，一边让Agent调度Nano Banana修改封面排版；大量游戏开发者也在用CLI调用整套工具链组装游戏资产。在消费级场景里，创作本身正在变成一种新的消遣方式。\n\n### 总结启发\n\n**[17]** _(沉稳清晰)_ 整场访谈收尾时，两位嘉宾的愿景特别能代表Google当下的野心：Melvin希望AI能在医疗这种高信任门槛领域实现突破，认为这比编程标准更高；Logan则希望Google能长期稳在技术前沿，摆脱追赶者心态，以领先者的姿态释放创造力。\n\n**[18]** _(强调重点)_ 听完这场对话，最值得带走的判断是：大厂的反击已经从单纯比拼模型跑分，转向了全栈研发闭环、Agent信任边界重构以及高价值行业落地。AI的下半场，比拼的不是谁更会生成，而是谁能真正嵌入工作流与科学发现的深水区。\n"}];
+const SHOW_META = {"title": "微风香水巨星", "author": "Bruce Wayne", "description": "把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。", "rss_url": "https://yipeisong.github.io/breeze/rss.xml", "cover_abs": "https://yipeisong.github.io/breeze/cover.jpg?v=1798613342", "site_url": "https://yipeisong.github.io/breeze/"};
+const SPEEDS = [1.0, 1.2, 1.5, 1.8];
+const SLEEP_MODES = [0, 15, 30, -1]; // 0=off, 15m, 30m, -1=end of episode
+
+const audio = document.getElementById('deckAudio');
+let currentIdx = EPISODES.length ? 0 : -1;
+let speedIdx = 0;
+let sleepIdx = 0;
+let sleepDeadline = 0;
+let sleepTimer = null;
+let sheetEpIdx = -1;
+let sheetFontSize = 15;
+let isDraggingScrub = false;
+let toastTimer = null;
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtSec(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function fmtZhDur(sec) {
+  const m = Math.floor((sec || 0) / 60), s = Math.floor((sec || 0) % 60);
+  return `${m}分${String(s).padStart(2,'0')}秒`;
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ---------- Vibe / Lighting Presets ---------- */
+function setVibe(vibe, silent = false) {
+  document.documentElement.setAttribute('data-vibe', vibe);
+  document.querySelectorAll('.vibe-btn').forEach(b => b.classList.toggle('active', b.dataset.vibe === vibe));
+  try { localStorage.setItem('breeze_vibe', vibe); } catch {}
+  if (!silent) {
+    const names = { bay: '午夜湾区', sunset: '落日磁带', ice: '冰蓝赛博' };
+    showToast(`✦ 已切换光影氛围：${names[vibe] || vibe}`);
   }
 }
-function toggleRssTip() {
-  const el = document.getElementById('rssTip');
-  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+
+/* ---------- Load & Play Engine ---------- */
+function loadEpisode(idx, autoplay = false) {
+  if (idx < 0 || idx >= EPISODES.length) return;
+  const ep = EPISODES[idx];
+  const same = (currentIdx === idx && audio.src === ep.audio_url);
+  currentIdx = idx;
+
+  if (!same) {
+    audio.src = ep.audio_url;
+    audio.playbackRate = SPEEDS[speedIdx];
+    try {
+      const saved = JSON.parse(localStorage.getItem('breeze_pos_' + ep.id) || '0');
+      if (saved > 5 && saved < (ep.duration_sec - 10)) {
+        audio.addEventListener('loadedmetadata', () => {
+          if (audio.currentTime < 2) audio.currentTime = saved;
+        }, { once: true });
+      }
+    } catch {}
+  }
+
+  document.getElementById('nowBadge').textContent = `✦ SIDE A · NO.${String(ep.num).padStart(2,'0')}`;
+  document.getElementById('nowTitle').textContent = ep.title;
+  document.getElementById('nowMeta').textContent = `${ep.created_at} · ${fmtZhDur(ep.duration_sec)}`;
+  document.getElementById('totTime').textContent = fmtSec(ep.duration_sec);
+  document.getElementById('dockTitle').textContent = ep.title;
+  document.getElementById('heroNotesBtn').style.display = ep.transcript_md ? 'inline-flex' : 'none';
+  updateMediaSession(ep);
+  renderEpisodes();
+
+  if (autoplay) {
+    audio.play().catch(() => showToast('请再轻点一次播放按钮开启音频'));
+  }
 }
-function setSpeed(id, rate, btn) {
-  const a = document.getElementById(id);
-  if (a) a.playbackRate = rate;
-  btn.parentElement.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+
+function togglePlayCurrent() {
+  if (!EPISODES.length) return;
+  if (!audio.src) loadEpisode(Math.max(0, currentIdx), true);
+  else if (audio.paused) audio.play().catch(() => showToast('播放受阻，请再点击一次'));
+  else audio.pause();
 }
+
+function playCard(idx) {
+  if (currentIdx === idx && audio.src) {
+    togglePlayCurrent();
+  } else {
+    loadEpisode(idx, true);
+  }
+}
+
+function seekBy(delta) {
+  if (!audio.src) return;
+  const dur = audio.duration || (EPISODES[currentIdx]?.duration_sec || 0);
+  audio.currentTime = Math.max(0, Math.min(dur || 99999, audio.currentTime + delta));
+  syncProgressUI();
+}
+
+function cycleSpeed() {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  const rate = SPEEDS[speedIdx];
+  audio.playbackRate = rate;
+  const label = rate.toFixed(1) + 'x';
+  document.getElementById('speedBtn').textContent = label;
+  document.getElementById('dockSpeedBtn').textContent = label;
+  document.getElementById('speedBtn').classList.toggle('lit', rate !== 1.0);
+  try { localStorage.setItem('breeze_speed_idx', String(speedIdx)); } catch {}
+  showToast(`播放语速已切至 ${label}`);
+}
+
+function cycleSleep() {
+  sleepIdx = (sleepIdx + 1) % SLEEP_MODES.length;
+  clearInterval(sleepTimer);
+  const mode = SLEEP_MODES[sleepIdx];
+  const btn = document.getElementById('sleepBtn');
+  if (mode === 0) {
+    sleepDeadline = 0;
+    btn.textContent = '🌙 定时';
+    btn.classList.remove('lit');
+    showToast('已关闭睡眠定时');
+  } else if (mode === -1) {
+    sleepDeadline = -1;
+    btn.textContent = '🌙 播完停';
+    btn.classList.add('lit');
+    showToast('已设定时：本集播完自动停止');
+  } else {
+    sleepDeadline = Date.now() + mode * 60000;
+    btn.classList.add('lit');
+    updateSleepLabel();
+    sleepTimer = setInterval(updateSleepLabel, 1000);
+    showToast(`已设睡眠定时：${mode} 分钟后自动暂停`);
+  }
+}
+function updateSleepLabel() {
+  if (sleepDeadline <= 0) return;
+  const rem = Math.ceil((sleepDeadline - Date.now()) / 1000);
+  const btn = document.getElementById('sleepBtn');
+  if (rem <= 0) {
+    audio.pause();
+    sleepIdx = 0; sleepDeadline = 0; clearInterval(sleepTimer);
+    btn.textContent = '🌙 定时'; btn.classList.remove('lit');
+    showToast('🌙 睡眠定时已到，晚安');
+  } else {
+    btn.textContent = `🌙 ${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`;
+  }
+}
+
+function syncPlayState() {
+  const playing = !audio.paused && !audio.ended;
+  document.body.classList.toggle('is-playing', playing);
+  document.getElementById('onAirLabel').textContent = playing ? 'ON AIR · PLAYING' : 'STANDBY · FM 98.6';
+  document.getElementById('heroPlayIco').textContent = playing ? '❚❚' : '▶';
+  document.getElementById('heroPlayTxt').textContent = playing ? '暂停黑胶' : (audio.currentTime > 1 ? '继续聆听' : '放上唱针');
+  document.getElementById('vinylCenterIcon').textContent = playing ? '❚❚' : '▶';
+  document.getElementById('dockPlayBtn').textContent = playing ? '❚❚' : '▶';
+  updateSheetPlayBtn();
+  document.querySelectorAll('.ep-card').forEach(card => {
+    const isCur = Number(card.dataset.idx) === currentIdx;
+    card.classList.toggle('is-active', isCur);
+    card.classList.toggle('is-spin', isCur && playing);
+    const btn = card.querySelector('.ep-play-disc');
+    if (btn) btn.textContent = (isCur && playing) ? '❚❚' : '▶';
+  });
+}
+
+function syncProgressUI() {
+  const ep = EPISODES[currentIdx];
+  const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : (ep ? ep.duration_sec : 0);
+  const cur = audio.currentTime || 0;
+  const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+
+  document.getElementById('curTime').textContent = fmtSec(cur);
+  document.getElementById('totTime').textContent = fmtSec(dur);
+  document.getElementById('scrubFill').style.width = pct + '%';
+  document.getElementById('scrubThumb').style.left = pct + '%';
+  document.getElementById('dockFill').style.width = pct + '%';
+  document.getElementById('dockTime').textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
+
+  const activeLine = document.querySelector('.ep-card.is-active .ep-progress-line span');
+  if (activeLine) activeLine.style.width = pct + '%';
+
+  if (ep && cur > 3 && Math.floor(cur) % 5 === 0) {
+    try { localStorage.setItem('breeze_pos_' + ep.id, String(Math.floor(cur))); } catch {}
+  }
+}
+
+audio.addEventListener('play', syncPlayState);
+audio.addEventListener('pause', syncPlayState);
+audio.addEventListener('ended', () => {
+  syncPlayState();
+  if (sleepDeadline === -1) {
+    sleepIdx = 0; sleepDeadline = 0;
+    const btn = document.getElementById('sleepBtn');
+    btn.textContent = '🌙 定时'; btn.classList.remove('lit');
+    showToast('🌙 本集已播完，晚安');
+    return;
+  }
+  if (currentIdx + 1 < EPISODES.length) {
+    loadEpisode(currentIdx + 1, true);
+    showToast('自动连播下一期');
+  }
+});
+audio.addEventListener('timeupdate', () => { if (!isDraggingScrub) syncProgressUI(); });
+audio.addEventListener('loadedmetadata', syncProgressUI);
+
+/* ---------- Tactile Scrubber (Mouse + Touch) ---------- */
+function bindScrubber(trackEl) {
+  const seekAt = (clientX) => {
+    const rect = trackEl.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    const dur = (audio.duration && isFinite(audio.duration)) ? audio.duration : (EPISODES[currentIdx]?.duration_sec || 0);
+    if (!audio.src && EPISODES.length) loadEpisode(Math.max(0, currentIdx), false);
+    if (dur > 0) {
+      audio.currentTime = ratio * dur;
+      syncProgressUI();
+    }
+  };
+  trackEl.addEventListener('pointerdown', (e) => {
+    isDraggingScrub = true;
+    trackEl.classList.add('dragging');
+    trackEl.setPointerCapture(e.pointerId);
+    seekAt(e.clientX);
+  });
+  trackEl.addEventListener('pointermove', (e) => { if (isDraggingScrub) seekAt(e.clientX); });
+  const endDrag = () => { isDraggingScrub = false; trackEl.classList.remove('dragging'); };
+  trackEl.addEventListener('pointerup', endDrag);
+  trackEl.addEventListener('pointercancel', endDrag);
+}
+bindScrubber(document.getElementById('scrubTrack'));
+bindScrubber(document.getElementById('dockBar'));
+
+/* ---------- MediaSession API (iOS / Android Lock Screen Artwork & Controls) ---------- */
+function updateMediaSession(ep) {
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: ep.title,
+      artist: SHOW_META.author,
+      album: SHOW_META.title,
+      artwork: [{ src: SHOW_META.cover_abs, sizes: '1400x1400', type: 'image/jpeg' }],
+    });
+    navigator.mediaSession.setActionHandler('play', () => audio.play());
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('seekbackward', () => seekBy(-15));
+    navigator.mediaSession.setActionHandler('seekforward', () => seekBy(30));
+  } catch {}
+}
+
+/* ---------- 60fps Living City Pop Equalizer Canvas ---------- */
+(function initEqualizer() {
+  const canvas = document.getElementById('eqCanvas');
+  const ctx = canvas.getContext('2d');
+  const BARS = 44;
+  const levels = new Float32Array(BARS).fill(0.08);
+  const peaks = new Float32Array(BARS).fill(0.1);
+  let phase = 0;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth || 400;
+    const h = canvas.clientHeight || 48;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function frame() {
+    const w = canvas.clientWidth || 400;
+    const h = canvas.clientHeight || 48;
+    ctx.clearRect(0, 0, w, h);
+
+    const playing = !audio.paused && !audio.ended;
+    const rate = audio.playbackRate || 1;
+    phase += playing ? (0.075 * rate) : 0.018;
+    const t = (audio.currentTime || 0) * 3.1;
+
+    const styles = getComputedStyle(document.documentElement);
+    const cA = styles.getPropertyValue('--accent-a').trim() || '#5eead4';
+    const cB = styles.getPropertyValue('--accent-b').trim() || '#c084fc';
+    const cC = styles.getPropertyValue('--accent-c').trim() || '#f472b6';
+
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, cA);
+    grad.addColorStop(0.52, cB);
+    grad.addColorStop(1, cC);
+
+    const gap = 3;
+    const barW = Math.max(2.5, (w - gap * (BARS - 1)) / BARS);
+
+    for (let i = 0; i < BARS; i++) {
+      const norm = i / (BARS - 1);
+      const bell = Math.sin(norm * Math.PI); // taller toward vocal mids
+      let target;
+      if (playing) {
+        const w1 = Math.sin(phase * 1.4 + i * 0.42 + t * 0.45);
+        const w2 = Math.cos(phase * 2.3 - i * 0.71 + t * 0.9);
+        const w3 = Math.sin(phase * 3.7 + i * 1.15);
+        const vocal = 0.22 + 0.74 * Math.abs(w1 * 0.48 + w2 * 0.34 + w3 * 0.18) * (0.45 + 0.55 * bell);
+        target = Math.min(0.95, vocal);
+      } else {
+        target = 0.07 + 0.09 * Math.abs(Math.sin(phase + i * 0.25)) * (0.35 + 0.65 * bell);
+      }
+      levels[i] += (target - levels[i]) * (playing ? 0.22 : 0.08);
+      if (levels[i] > peaks[i]) peaks[i] = levels[i];
+      else peaks[i] = Math.max(levels[i], peaks[i] - (playing ? 0.012 : 0.006));
+
+      const bh = Math.max(3, levels[i] * (h - 8));
+      const x = i * (barW + gap);
+      const y = h - bh;
+
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = playing ? 0.92 : 0.38;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, barW, bh, 2);
+      else ctx.rect(x, y, barW, bh);
+      ctx.fill();
+
+      // Luminous peak-hold cap
+      const py = Math.max(2, h - peaks[i] * (h - 8) - 3);
+      ctx.globalAlpha = playing ? 0.85 : 0.25;
+      ctx.fillRect(x, py, barW, 2);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- Render Vinyl-Sleeve Episodes ---------- */
+function renderEpisodes() {
+  const list = document.getElementById('epList');
+  if (EPISODES.length > 1) document.getElementById('searchWrap').style.display = 'block';
+  const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+  const filtered = EPISODES.map((ep, idx) => ({ ep, idx })).filter(({ ep }) => {
+    if (!q) return true;
+    const hay = `${ep.title} ${ep.summary} ${(ep.key_takeaways || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">${EPISODES.length ? '没有找到匹配的单集，试试换个关键词。' : '第一张黑胶正在压制中，敬请期待。'}</div>`;
+    return;
+  }
+
+  const playing = !audio.paused && !audio.ended;
+  list.innerHTML = filtered.map(({ ep, idx }) => {
+    const isCur = idx === currentIdx;
+    const isSpin = isCur && playing;
+    const tks = (ep.key_takeaways || []).map((t, ti) =>
+      `<div class="tk-item"><span class="tk-num">${String(ti + 1).padStart(2,'0')}</span><span>${esc(t)}</span></div>`
+    ).join('');
+    return `
+      <article class="ep-card ${isCur ? 'is-active' : ''} ${isSpin ? 'is-spin' : ''}" id="ep-${esc(ep.id)}" data-idx="${idx}" onmousemove="cardGlow(event, this)">
+        <div class="ep-top-row">
+          <button class="ep-play-disc" onclick="playCard(${idx})" aria-label="播放 ${esc(ep.title)}">${isSpin ? '❚❚' : '▶'}</button>
+          <div class="ep-body">
+            <div class="ep-meta-bar">
+              <span class="side-pill">SIDE A · NO.${String(ep.num).padStart(2,'0')}</span>
+              <span class="playing-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ep-meta-txt">${esc(ep.created_at)} · ${fmtZhDur(ep.duration_sec)} · ${ep.size_mb} MB</span>
+            </div>
+            <h3 class="ep-title" onclick="playCard(${idx})">${esc(ep.title)}</h3>
+            <p class="ep-summary">${esc(ep.summary)}</p>
+            ${tks ? `<div class="takeaways-box">${tks}</div>` : ''}
+            <div class="ep-actions">
+              <div class="action-group">
+                ${ep.transcript_md ? `<button class="chip-btn primary-chip" onclick="openNotes(${idx})">📖 深度文稿</button>` : ''}
+                <button class="chip-btn" onclick="shareEpisode(${idx})">🔗 分享这期</button>
+              </div>
+              <div class="action-group">
+                ${ep.source ? `<a class="chip-btn" href="${esc(ep.source)}" target="_blank" rel="noopener">↗ 原访谈</a>` : ''}
+                <a class="chip-btn" href="${esc(ep.audio_url)}" download>⬇ MP3</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ep-progress-line"><span></span></div>
+      </article>
+    `;
+  }).join('');
+  syncProgressUI();
+}
+
+function cardGlow(e, el) {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}
+
+/* ---------- Markdown Show Notes Reader ---------- */
+function renderMarkdown(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  let out = [], inList = false;
+  const inline = (txt) => esc(txt)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code style="font-family:var(--mono);font-size:.9em;color:var(--accent-a);background:rgba(255,255,255,.06);padding:1px 5px;border-radius:5px;">$1</code>');
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      if (inList) { out.push('</ul>'); inList = false; }
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      if (!inList) { out.push('<ul>'); inList = true; }
+      out.push('<li>' + inline(line.replace(/^[-*]\s+/, '')) + '</li>');
+      continue;
+    }
+    if (inList) { out.push('</ul>'); inList = false; }
+    if (line.startsWith('### ')) out.push('<h3>' + inline(line.slice(4)) + '</h3>');
+    else if (line.startsWith('## ')) out.push('<h2>' + inline(line.slice(3)) + '</h2>');
+    else if (line.startsWith('# ')) out.push('<h1>' + inline(line.slice(2)) + '</h1>');
+    else if (line.startsWith('> ')) out.push('<blockquote>' + inline(line.slice(2)) + '</blockquote>');
+    else if (/^([A-Za-z0-9_\u4e00-\u9fa5]{1,12})[：:]\s*(.+)$/.test(line)) {
+      const m = line.match(/^([A-Za-z0-9_\u4e00-\u9fa5]{1,12})[：:]\s*(.+)$/);
+      out.push(`<p><span class="speaker-pill">${esc(m[1])}</span>${inline(m[2])}</p>`);
+    } else {
+      out.push('<p>' + inline(line) + '</p>');
+    }
+  }
+  if (inList) out.push('</ul>');
+  return out.join('');
+}
+
+function openNotes(idx) {
+  const ep = EPISODES[idx];
+  if (!ep) return;
+  sheetEpIdx = idx;
+  document.getElementById('sheetEpNum').textContent = `SIDE A · NO.${String(ep.num).padStart(2,'0')} · ${fmtZhDur(ep.duration_sec)}`;
+  document.getElementById('sheetTitle').textContent = ep.title;
+  const body = document.getElementById('sheetBody');
+  body.innerHTML = renderMarkdown(ep.transcript_md || ep.summary);
+  body.style.fontSize = sheetFontSize + 'px';
+  body.scrollTop = 0;
+  updateSheetPlayBtn();
+  document.getElementById('notesOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function openCurrentNotes() {
+  if (currentIdx >= 0) openNotes(currentIdx);
+}
+function closeNotes() {
+  document.getElementById('notesOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function bumpFont(delta) {
+  sheetFontSize = Math.min(20, Math.max(13, sheetFontSize + delta));
+  document.getElementById('sheetBody').style.fontSize = sheetFontSize + 'px';
+}
+function playSheetEpisode() {
+  if (sheetEpIdx < 0) return;
+  playCard(sheetEpIdx);
+}
+function updateSheetPlayBtn() {
+  const btn = document.getElementById('sheetPlayBtn');
+  if (!btn || sheetEpIdx < 0) return;
+  const playingThis = (sheetEpIdx === currentIdx && !audio.paused && !audio.ended);
+  btn.textContent = playingThis ? '❚❚ 暂停播放' : '▶ 边听边看';
+  btn.classList.toggle('lit', playingThis);
+}
+
+/* ---------- Subscribe & Share ---------- */
+function openSubModal() {
+  document.getElementById('subOverlay').classList.add('open');
+}
+function closeSubModal() {
+  document.getElementById('subOverlay').classList.remove('open');
+}
+function copyTextSafe(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(okMsg)).catch(() => fallbackCopy(txt, okMsg));
+  } else fallbackCopy(txt, okMsg);
+}
+function fallbackCopy(txt, okMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast(okMsg); } catch { showToast('请长按上方链接手动复制'); }
+  document.body.removeChild(ta);
+}
+function copyRss() {
+  copyTextSafe(SHOW_META.rss_url, '✓ 已复制 RSS 链接！粘贴到播客 App 即可追更');
+}
+function shareEpisode(idx) {
+  const ep = EPISODES[idx];
+  if (!ep) return;
+  const url = `${SHOW_META.site_url}#ep-${ep.id}`;
+  if (navigator.share) {
+    navigator.share({ title: `${ep.title} · ${SHOW_META.title}`, text: ep.summary, url }).catch(() => copyTextSafe(url, '✓ 已复制单集分享链接'));
+  } else {
+    copyTextSafe(url, '✓ 已复制单集分享链接，发给朋友点开直听');
+  }
+}
+
+/* ---------- Floating Dock Visibility & Shortcuts ---------- */
+const heroObserver = new IntersectionObserver((entries) => {
+  const heroVisible = entries[0].isIntersecting;
+  const dock = document.getElementById('miniDock');
+  dock.classList.toggle('visible', !heroVisible && EPISODES.length > 0);
+}, { threshold: 0.12 });
+heroObserver.observe(document.getElementById('heroStage'));
+
+function scrollToHero() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); togglePlayCurrent(); }
+  else if (e.code === 'ArrowLeft') seekBy(-15);
+  else if (e.code === 'ArrowRight') seekBy(30);
+  else if (e.code === 'Escape') { closeNotes(); closeSubModal(); }
+});
+
+/* ---------- Bootstrap ---------- */
+(function boot() {
+  try {
+    const savedVibe = localStorage.getItem('breeze_vibe');
+    if (savedVibe && ['bay', 'sunset', 'ice'].includes(savedVibe)) setVibe(savedVibe, true);
+    const savedSpd = Number(localStorage.getItem('breeze_speed_idx'));
+    if (!Number.isNaN(savedSpd) && savedSpd >= 0 && savedSpd < SPEEDS.length) {
+      speedIdx = savedSpd;
+      const lbl = SPEEDS[speedIdx].toFixed(1) + 'x';
+      document.getElementById('speedBtn').textContent = lbl;
+      document.getElementById('dockSpeedBtn').textContent = lbl;
+      document.getElementById('speedBtn').classList.toggle('lit', SPEEDS[speedIdx] !== 1.0);
+    }
+  } catch {}
+
+  // Support deep link #ep-<id>
+  let startIdx = 0;
+  if (location.hash && location.hash.startsWith('#ep-')) {
+    const targetId = location.hash.slice(4);
+    const found = EPISODES.findIndex(e => e.id === targetId);
+    if (found >= 0) startIdx = found;
+  }
+
+  renderEpisodes();
+  if (EPISODES.length) {
+    loadEpisode(startIdx, false);
+    if (location.hash && location.hash.startsWith('#ep-')) {
+      setTimeout(() => {
+        const card = document.getElementById('ep-' + EPISODES[startIdx].id);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 250);
+    }
+  }
+})();
 </script>
 </body>
 </html>
