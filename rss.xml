@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>黄仁勋重返风眼中心：从卖芯片到租算力，英伟达如何重塑信任与AI基础设施</title><description>在经历个人危机与外部信任考验后，Nvidia 创始人兼 CEO 黄仁勋做客 No Priors，宣告 100% 回归并抛出一系列改变行业格局的战略重构。从保留资产所有权、转向算力租赁的商业模式颠覆，到引入情报老兵与设立首席合规官的治理升级，再到“免费开源模型蜂群”防御与 60 位高管的分布式管理哲学，这场对话完整揭示了 Nvidia 从科技公司蜕变为全球关键基础设施公司的底层逻辑。
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>拆解 Intellect 4：极小团队如何用原生递归语言模型重构 Agent 训练范式</title><description>本期深度复盘来自 Latent Space 的 Paper Club 论文精读会，由主持人 Vibhu Sapra 拆解 Prime Intellect 发布的原生递归语言模型 Intellect 4。通过 456 张 B200 训练约十天，这个极小团队在 DeepSeek V4 Flash 基座上实现了从 SFT 到异步 RL 的端到端后训练突破，用极简双工具与持久化 Python 内存彻底改写了长周期 Agent 的上下文管理逻辑。
+
+核心洞见：
+• Intellect 4 为 284B 总参数、13B 激活参数的 MoE 模型，在 13 项基准测试中约 12 项击败 DeepSeek 官方后训练版，且仅消耗约 456 张 B200 训练十天。
+• RL 推理与传统低延迟推理逻辑截然相反：前者追求极高批处理吞吐、满载 GPU 利用率以及动态同步权重更新。
+• Prime Intellect 罕见公开全阶段规模：SFT 阶段 500 万序列、74B 总 token 与 35B 可训练 token；RL 阶段 2.1 万任务、500 万 rollouts、600B tokens 及 2 万并发。
+• 放弃庞杂工具列表，仅暴露 ipython 与 wait 两个工具，将所有外部工具程序化封装进 Python 内核，让原始数据留在内存里而不是污染上下文窗口。
+• 在 RL 中故意使用更轻量的 Nano RLM 而非完整版 Prime Agent，是为了防止过拟合特定脚手架（over-harness maxing），确保跨平台泛化能力。
+• Intellect 4 自主学习跨 100 万 token 的压缩交接能力，并在 Data Factory 校准的难题上解决了约 40% 参考模型连续失败 8 次的任务。
+
+参考对话：https://www.youtube.com/watch?v=71Vn2SIDHH0</description><itunes:summary>本期深度复盘来自 Latent Space 的 Paper Club 论文精读会，由主持人 Vibhu Sapra 拆解 Prime Intellect 发布的原生递归语言模型 Intellect 4。通过 456 张 B200 训练约十天，这个极小团队在 DeepSeek V4 Flash 基座上实现了从 SFT 到异步 RL 的端到端后训练突破，用极简双工具与持久化 Python 内存彻底改写了长周期 Agent 的上下文管理逻辑。
+
+核心洞见：
+• Intellect 4 为 284B 总参数、13B 激活参数的 MoE 模型，在 13 项基准测试中约 12 项击败 DeepSeek 官方后训练版，且仅消耗约 456 张 B200 训练十天。
+• RL 推理与传统低延迟推理逻辑截然相反：前者追求极高批处理吞吐、满载 GPU 利用率以及动态同步权重更新。
+• Prime Intellect 罕见公开全阶段规模：SFT 阶段 500 万序列、74B 总 token 与 35B 可训练 token；RL 阶段 2.1 万任务、500 万 rollouts、600B tokens 及 2 万并发。
+• 放弃庞杂工具列表，仅暴露 ipython 与 wait 两个工具，将所有外部工具程序化封装进 Python 内核，让原始数据留在内存里而不是污染上下文窗口。
+• 在 RL 中故意使用更轻量的 Nano RLM 而非完整版 Prime Agent，是为了防止过拟合特定脚手架（over-harness maxing），确保跨平台泛化能力。
+• Intellect 4 自主学习跨 100 万 token 的压缩交接能力，并在 Data Factory 校准的难题上解决了约 40% 参考模型连续失败 8 次的任务。
+
+参考对话：https://www.youtube.com/watch?v=71Vn2SIDHH0</itunes:summary><guid isPermaLink="false">20261231_195310_拆解_Intellect_4_极小团队如何用原生递归语言模型重构_Age</guid><pubDate>Thu, 31 Dec 2026 11:53:10 +0000</pubDate><itunes:duration>08:41</itunes:duration><enclosure url="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261231_195310_3054796490.mp3" length="12494305" type="audio/mpeg" /></item><item><title>黄仁勋重返风眼中心：从卖芯片到租算力，英伟达如何重塑信任与AI基础设施</title><description>在经历个人危机与外部信任考验后，Nvidia 创始人兼 CEO 黄仁勋做客 No Priors，宣告 100% 回归并抛出一系列改变行业格局的战略重构。从保留资产所有权、转向算力租赁的商业模式颠覆，到引入情报老兵与设立首席合规官的治理升级，再到“免费开源模型蜂群”防御与 60 位高管的分布式管理哲学，这场对话完整揭示了 Nvidia 从科技公司蜕变为全球关键基础设施公司的底层逻辑。
 
 核心洞见：
 • AI 是一场以制造业为本质的工业革命，黄仁勋提出“五层蛋糕”目标：美国需占据全球 80%-90% 的芯片栈与 90% 的云和模型份额，这将重塑美国蓝领就业。
