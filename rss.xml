@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>Claude 写下 100% 的 Claude Code：Anthropic 核心工程师复盘编程终局与 Agent 拓扑</title><description>Lex Fridman 对话 Anthropic Claude Code 创始人 Boris Cherny 与平台工程负责人 Katelyn Lesse，拆解了 AI 自动编程从 90% 迈向 100% 的真实临界点。对话深度揭示了从终端多标签转向 Projects 抽象层的交互演进、Bitter Lesson 下的 Harness 极简哲学、Multi-Agent 上下文窗口拓扑以及古腾堡印刷术级的软件平权图景。
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>黄仁勋重返风眼中心：从卖芯片到租算力，英伟达如何重塑信任与AI基础设施</title><description>在经历个人危机与外部信任考验后，Nvidia 创始人兼 CEO 黄仁勋做客 No Priors，宣告 100% 回归并抛出一系列改变行业格局的战略重构。从保留资产所有权、转向算力租赁的商业模式颠覆，到引入情报老兵与设立首席合规官的治理升级，再到“免费开源模型蜂群”防御与 60 位高管的分布式管理哲学，这场对话完整揭示了 Nvidia 从科技公司蜕变为全球关键基础设施公司的底层逻辑。
+
+核心洞见：
+• AI 是一场以制造业为本质的工业革命，黄仁勋提出“五层蛋糕”目标：美国需占据全球 80%-90% 的芯片栈与 90% 的云和模型份额，这将重塑美国蓝领就业。
+• 为解决出口管制下游泄漏问题，Nvidia 将在敏感场景保留芯片所有权，从“卖产品”转向“租算力”，在实现全生命周期追踪的同时打造巨型经常性收入业务。
+• Nvidia 正式转型为全球关键基础设施公司，通过设立直报董事会的首席合规官、招募美国情报界资深人士及强化全生命周期报废处置，全面升级治理与合规。
+• 网络安全防御需要不对称优势：99% 的企业网安工作必须由开源免费模型完成，用“成群结队的免费模型”抵御攻击，同时以五大开源前沿打造超级专业智能联盟。
+• 拒绝指定唯一接班人以免贬低其余 59 位高管，新设“临时首席运营团队”应对突发风险，并揭秘其 60 人扁平汇报体系本质是“松耦合的分布式计算系统”。
+
+参考对话：https://www.youtube.com/watch?v=RW2ExRs1U3o</description><itunes:summary>在经历个人危机与外部信任考验后，Nvidia 创始人兼 CEO 黄仁勋做客 No Priors，宣告 100% 回归并抛出一系列改变行业格局的战略重构。从保留资产所有权、转向算力租赁的商业模式颠覆，到引入情报老兵与设立首席合规官的治理升级，再到“免费开源模型蜂群”防御与 60 位高管的分布式管理哲学，这场对话完整揭示了 Nvidia 从科技公司蜕变为全球关键基础设施公司的底层逻辑。
+
+核心洞见：
+• AI 是一场以制造业为本质的工业革命，黄仁勋提出“五层蛋糕”目标：美国需占据全球 80%-90% 的芯片栈与 90% 的云和模型份额，这将重塑美国蓝领就业。
+• 为解决出口管制下游泄漏问题，Nvidia 将在敏感场景保留芯片所有权，从“卖产品”转向“租算力”，在实现全生命周期追踪的同时打造巨型经常性收入业务。
+• Nvidia 正式转型为全球关键基础设施公司，通过设立直报董事会的首席合规官、招募美国情报界资深人士及强化全生命周期报废处置，全面升级治理与合规。
+• 网络安全防御需要不对称优势：99% 的企业网安工作必须由开源免费模型完成，用“成群结队的免费模型”抵御攻击，同时以五大开源前沿打造超级专业智能联盟。
+• 拒绝指定唯一接班人以免贬低其余 59 位高管，新设“临时首席运营团队”应对突发风险，并揭秘其 60 人扁平汇报体系本质是“松耦合的分布式计算系统”。
+
+参考对话：https://www.youtube.com/watch?v=RW2ExRs1U3o</itunes:summary><guid isPermaLink="false">20261231_081559_黄仁勋重返风眼中心_从卖芯片到租算力_英伟达如何重塑信任与AI基础设施</guid><pubDate>Thu, 31 Dec 2026 00:15:59 +0000</pubDate><itunes:duration>12:18</itunes:duration><enclosure url="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20261231_081559_70db05df21.mp3" length="17723602" type="audio/mpeg" /></item><item><title>Claude 写下 100% 的 Claude Code：Anthropic 核心工程师复盘编程终局与 Agent 拓扑</title><description>Lex Fridman 对话 Anthropic Claude Code 创始人 Boris Cherny 与平台工程负责人 Katelyn Lesse，拆解了 AI 自动编程从 90% 迈向 100% 的真实临界点。对话深度揭示了从终端多标签转向 Projects 抽象层的交互演进、Bitter Lesson 下的 Harness 极简哲学、Multi-Agent 上下文窗口拓扑以及古腾堡印刷术级的软件平权图景。
 
 核心洞见：
 • Claude Code 已有约一年 100% 的代码由 Claude 编写，Boris Cherny 已半年不读代码，转而依赖自动化 Bug 检测、安全与隐私系统保障可靠性
