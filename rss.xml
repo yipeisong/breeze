@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>拆解 Intellect 4：极小团队如何用原生递归语言模型重构 Agent 训练范式</title><description>本期深度复盘来自 Latent Space 的 Paper Club 论文精读会，由主持人 Vibhu Sapra 拆解 Prime Intellect 发布的原生递归语言模型 Intellect 4。通过 456 张 B200 训练约十天，这个极小团队在 DeepSeek V4 Flash 基座上实现了从 SFT 到异步 RL 的端到端后训练突破，用极简双工具与持久化 Python 内存彻底改写了长周期 Agent 的上下文管理逻辑。
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0"><channel><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link><description>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</description><language>zh-cn</language><itunes:author>Bruce Wayne</itunes:author><itunes:explicit>false</itunes:explicit><itunes:summary>把值得深读的长对话与好思想装进耳朵里，留给通勤与独处的安静时刻。</itunes:summary><itunes:image href="https://yipeisong.github.io/breeze/cover.jpg?v=1798613342" /><image><url>https://yipeisong.github.io/breeze/cover.jpg?v=1798613342</url><title>微风香水巨星</title><link>https://yipeisong.github.io/breeze/</link></image><atom:link href="https://yipeisong.github.io/breeze/rss.xml" rel="self" type="application/rss+xml" /><item><title>AI 时代的安全重构：密码学、系统韧性与社会漏洞的深度复盘</title><description>本期由 Bruce Wayne 深度复盘 Lex Fridman 与传奇密码学家 Bruce Schneier 的长谈。Schneier 从攻防动态、密码学数学与“混杂”（Muddle）的本质、国家机器与大规模监控，到社会及政治系统的漏洞，全面剖析了 AI 如何在速度、规模、广度和复杂度四个维度上重塑安全格局，并提出“短期悲观、长期乐观”的研判。
+
+核心洞见：
+• AI 通过速度、规模、广度、复杂度四个维度改变攻防平衡，传统“打补丁”的安全范式正在失效，软件正走向自愈网络与“阅后即焚”式的生物多样性架构。
+• 密码学天生偏向防御方，对称加密（如 AES）依赖“混杂”极难被数学突破摧毁，而高度依赖数学结构的公钥加密（如椭圆曲线 P-256、后量子密码）在 AI 加速下面临更大挑战，亟需提升密钥长度与升级敏捷性。
+• AI 正在把“大规模监控（收集元数据）”推向“大规模窃听（实时理解并总结所有对话）”，而“现在收割，未来解密”的策略让长期机密面临跨代际威胁。
+• 漏洞不仅存在于代码，更存在于税法、政治与社会规则中；AI 能够以机器速度挖掘社会系统的合法漏洞，而修复社会漏洞比给微软打补丁困难得多。
+• 人类真正的护城河在于面对面的社会性互动与意义感，这是 AI 训练数据中缺失的空白，也是我们在面对技术震荡时依然站在“人类阵营”的底层原因。
+
+参考对话：https://www.youtube.com/watch?v=NljjYWP_4g0</description><itunes:summary>本期由 Bruce Wayne 深度复盘 Lex Fridman 与传奇密码学家 Bruce Schneier 的长谈。Schneier 从攻防动态、密码学数学与“混杂”（Muddle）的本质、国家机器与大规模监控，到社会及政治系统的漏洞，全面剖析了 AI 如何在速度、规模、广度和复杂度四个维度上重塑安全格局，并提出“短期悲观、长期乐观”的研判。
+
+核心洞见：
+• AI 通过速度、规模、广度、复杂度四个维度改变攻防平衡，传统“打补丁”的安全范式正在失效，软件正走向自愈网络与“阅后即焚”式的生物多样性架构。
+• 密码学天生偏向防御方，对称加密（如 AES）依赖“混杂”极难被数学突破摧毁，而高度依赖数学结构的公钥加密（如椭圆曲线 P-256、后量子密码）在 AI 加速下面临更大挑战，亟需提升密钥长度与升级敏捷性。
+• AI 正在把“大规模监控（收集元数据）”推向“大规模窃听（实时理解并总结所有对话）”，而“现在收割，未来解密”的策略让长期机密面临跨代际威胁。
+• 漏洞不仅存在于代码，更存在于税法、政治与社会规则中；AI 能够以机器速度挖掘社会系统的合法漏洞，而修复社会漏洞比给微软打补丁困难得多。
+• 人类真正的护城河在于面对面的社会性互动与意义感，这是 AI 训练数据中缺失的空白，也是我们在面对技术震荡时依然站在“人类阵营”的底层原因。
+
+参考对话：https://www.youtube.com/watch?v=NljjYWP_4g0</itunes:summary><guid isPermaLink="false">20270101_081330_AI_时代的安全重构_密码学_系统韧性与社会漏洞的深度复盘</guid><pubDate>Fri, 01 Jan 2027 00:13:30 +0000</pubDate><itunes:duration>09:20</itunes:duration><enclosure url="https://breeze-fm-yipeisong.oss-cn-beijing.aliyuncs.com/episodes/20270101_081330_cb8726a0f6.mp3" length="13444118" type="audio/mpeg" /></item><item><title>拆解 Intellect 4：极小团队如何用原生递归语言模型重构 Agent 训练范式</title><description>本期深度复盘来自 Latent Space 的 Paper Club 论文精读会，由主持人 Vibhu Sapra 拆解 Prime Intellect 发布的原生递归语言模型 Intellect 4。通过 456 张 B200 训练约十天，这个极小团队在 DeepSeek V4 Flash 基座上实现了从 SFT 到异步 RL 的端到端后训练突破，用极简双工具与持久化 Python 内存彻底改写了长周期 Agent 的上下文管理逻辑。
 
 核心洞见：
 • Intellect 4 为 284B 总参数、13B 激活参数的 MoE 模型，在 13 项基准测试中约 12 项击败 DeepSeek 官方后训练版，且仅消耗约 456 张 B200 训练十天。
